@@ -1,9 +1,9 @@
 name: Auto AI Blogger
 on:
-  schedule:
-    - cron: '47 11 * * *' # 14:47 българско време - Оптимизирано за избягване на 503 грешки
+  # schedule:
+  #   - cron: '47 11 * * *' # Спряно, за да не трупа стари статии и PNG файлове
   workflow_dispatch:
-  # 🚦 ТУК СЛАГАМЕ СВЕТОФАРА (ЕДНАКЪВ ЗА ВСИЧКИ 5 ФАЙЛА)
+# 🚦 ТУК СЛАГАМЕ СВЕТОФАРА (ЕДНАКЪВ ЗА ВСИЧКИ 5 ФАЙЛА)
 concurrency: factory_queue
 jobs:
   build:
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -26,25 +26,19 @@ jobs:
       - name: Run SEO Machine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GOOGLE_CLOUD_PROJECT: ${{ secrets.GOOGLE_CLOUD_PROJECT }} # <--- ДОБАВИ ТОВА
+          GOOGLE_CLOUD_PROJECT: ${{ secrets.GOOGLE_CLOUD_PROJECT }}
         run: python generate.py
 
       - name: Post to Telegram
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python post_to_telegram.py  # Новият скрипт за Телеграм
+        run: python post_to_telegram.py
 
       - name: Save to GitHub
-
         run: |
-
           git config --global user.name 'AI Factory'
-
           git config --global user.email 'factory@checkandcalc.com'
-
-          git add posts_database.json *.html *.png  # <--- ТУК Е КЛЮЧЪТ
-
+          git add posts_database.json *.html *.png
           git commit -m "New SEO Article, Image and Telegram Post" || exit 0
-
           git push
