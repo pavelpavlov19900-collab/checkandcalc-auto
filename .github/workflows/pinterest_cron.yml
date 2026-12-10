@@ -2,11 +2,14 @@ name: Pinterest Hydra Bot
 
 on:
   schedule:
-    # 07:00 UTC = 10:00 сутринта българско време
+    # 01:00 и 07:00 UTC
     - cron: '0 1,7 * * *'
-  workflow_dispatch: # Позволява ръчно стартиране с бутон "Run workflow" за тестове
+  workflow_dispatch:
 
-concurrency: factory_queue # Нашият дигитален светофар за защита от сблъсък
+concurrency: factory_queue
+
+permissions:
+  contents: write
 
 jobs:
   run-pinterest-agent:
@@ -14,31 +17,30 @@ jobs:
 
     steps:
     - name: 📥 Издърпване на фабриката (Checkout)
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: ⚙️ Инсталиране на работна среда (Python)
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.10'
 
     - name: 📦 Зареждане на инструменти (Библиотеки)
-      # Инсталираме Pillow, за да може ботът да рисува дизайна
       run: |
         python -m pip install --upgrade pip
         pip install requests Pillow
 
-    - name: 🚀 Стартиране на Pinterest Агента
+    - name: 🚀 Стартиране на KDP Pinterest Агента
       env:
         PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
         PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
         PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
-      run: python pinterest_bot.py
+      run: python kdp_pinterest_bot.py
 
     - name: 🧠 Записване в паметта (Commit History)
-      # Тази стъпка запазва историята и изтегления шрифт обратно в GitHub
       run: |
         git config --global user.name "Pinterest Hydra Bot"
         git config --global user.email "bot@checkandcalc.com"
-        git add pinterest_history.txt Roboto-Bold.ttf || true
-        git commit -m "🤖 [Auto] Updated Pinterest history & saved assets" || echo "Няма нови промени за записване."
+        git add kdp_pinterest_history.txt 2>/dev/null || true
+        git add pinterest_history.txt Roboto-Bold.ttf 2>/dev/null || true
+        git commit -m "🤖 [Auto] Updated KDP Pinterest history" || echo "Няма нови промени за записване."
         git push
