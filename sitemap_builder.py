@@ -28,6 +28,10 @@ def build_sitemap():
     ]
     
     for page in main_pages:
+        # 1.5 KDP PRO TOOLS SILO
+for tool_file in sorted(glob.glob('tools/*.html')):
+    today_str = datetime.today().strftime('%Y-%m-%d')
+    xml += f'  <url>\n    <loc>{WEBSITE_URL}/{tool_file}</loc>\n    <lastmod>{today_str}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.95</priority>\n  </url>\n'
         # Добавяме днешна дата за VIP страниците, защото се променят постоянно
         today_str = datetime.today().strftime('%Y-%m-%d')
         xml += f'  <url>\n'
