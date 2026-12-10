@@ -1,0 +1,101 @@
+[
+  {
+    "asin": "B0HNJYD8CN",
+    "slug": "forklift-osha-compliance-calculator",
+    "short_name": "Forklift OSHA Log & Risk Calculator",
+    "book_title": "Forklift Daily Pre-Shift Inspection Log Book",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HNJYD8CN",
+    "category_badge": "OSHA 29 CFR 1910.178 Compliance",
+    "calc_type": "forklift",
+    "meta_desc": "Free OSHA Forklift Inspection Calculator & Printable Daily Pre-Shift Checklist PDF. Calculate required inspections, logbooks, and citation exposure.",
+    "pain_headline": "Why Loose Paper Sheets Fail OSHA 29 CFR 1910.178 Audits",
+    "pain_text": "Loose inspection sheets get oil-stained, lost on the warehouse floor, or challenged during an accident audit because pages can be backdated. A bound, tamper-evident 120-shift logbook attached to each lift gives inspectors immediate, verifiable proof of daily compliance.",
+    "pdf_title": "FORKLIFT DAILY PRE-SHIFT INSPECTION LOG (SAMPLE SHEET)",
+    "pdf_subtitle": "OSHA 29 CFR 1910.178(q)(7) Compliant Single-Shift Record",
+    "pdf_fields": [
+      {"id": "company", "label": "Company / Warehouse Name", "placeholder": "Acme Logistics LLC"},
+      {"id": "asset_id", "label": "Forklift Unit ID / Serial #", "placeholder": "FLT-04 (Toyota 8FGCU25)"},
+      {"id": "extra", "label": "Fuel Type (Electric / Propane / Diesel)", "placeholder": "Propane (LPG)"}
+    ],
+    "pdf_columns": ["Inspection Item", "Visual / Operational Check", "PASS", "FAIL", "Notes / Action"],
+    "pdf_rows": [
+      ["Tires & Wheels", "Condition, wear, lug nuts, air pressure", "[  ]", "[  ]", ""],
+      ["Forks & Mast", "Cracks, bends, locking pins, chains", "[  ]", "[  ]", ""],
+      ["Hydraulic System", "Leaks, hoses, lift/tilt/sideshift smooth", "[  ]", "[  ]", ""],
+      ["Brakes & Steering", "Service brake, parking brake, play", "[  ]", "[  ]", ""],
+      ["Safety Devices", "Horn, backup alarm, strobe, seatbelt", "[  ]", "[  ]", ""],
+      ["Fluid / Battery", "Oil, coolant, LPG tank / battery charge", "[  ]", "[  ]", ""],
+      ["Overhead Guard", "Structural integrity, load backrest", "[  ]", "[  ]", ""],
+      ["Data Plate", "Legible capacity & attachment plate", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: OSHA Forklift Daily Pre-Shift Inspection PDF + Compliance Calculator",
+    "pinterest_tags": "#OSHA #warehousemanagement #forkliftsafety #safetycompliance #printablechecklist"
+  },
+  {
+    "asin": "B0HPCV74ZX",
+    "slug": "holiday-lighting-load-estimator",
+    "short_name": "Holiday Lighting Amp-Load & Job Estimator",
+    "book_title": "Commercial Holiday Lighting Installation & Maintenance Log Book",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HPCV74ZX",
+    "category_badge": "Commercial Electrical & Lighting Pros",
+    "calc_type": "lighting",
+    "meta_desc": "Free Commercial Holiday Lighting Wattage, Amp-Load & Circuit Calculator + Printable Installation Log PDF. Prevent tripped breakers under the 80% NEC rule.",
+    "pain_headline": "Stop Tripping Client Breakers & Losing Liability Paperwork",
+    "pain_text": "One overloaded 15A circuit in wet winter weather triggers callbacks, blown GFCIs, and property liability disputes. Keep every commercial roofline footage, amp draw, timer schedule, and takedown sign-off locked inside one weather-ready bound installation logbook.",
+    "pdf_title": "COMMERCIAL HOLIDAY LIGHTING INSTALL & LOAD LOG (SAMPLE)",
+    "pdf_subtitle": "Electrical Load, GFCI Verification & Property Sign-Off Sheet",
+    "pdf_fields": [
+      {"id": "company", "label": "Installation Company Name", "placeholder": "NorthStar Commercial Lighting"},
+      {"id": "asset_id", "label": "Client / Property Address", "placeholder": "Oakridge Plaza - Bldg B"},
+      {"id": "extra", "label": "Season / Panel Location", "placeholder": "Winter 2026 / Exterior Panel #2"}
+    ],
+    "pdf_columns": ["Zone / Roofline", "Footage (ft)", "Bulb Type", "Circuit / Amps", "GFCI OK"],
+    "pdf_rows": [
+      ["Front Fascia / Entry", "", "C9 LED", "", "[  ]"],
+      ["Main Roofline Peaks", "", "C9 LED", "", "[  ]"],
+      ["Trees & Canopy Wraps", "", "5mm Mini", "", "[  ]"],
+      ["Garland & Wreaths", "", "Warm White", "", "[  ]"],
+      ["Walkway / Perimeter", "", "C7 LED", "", "[  ]"],
+      ["Timer / Photocell Check", "ON:      OFF:", "Tested", "Load < 80%", "[  ]"],
+      ["Mid-Season Service Call", "Date:", "Issue:", "Resolved:", "[  ]"],
+      ["Post-Season Takedown", "Date:", "Storage Bins:", "Client Sign:", "[  ]"]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Commercial Holiday Lighting Amp-Load Calculator & Install Log PDF",
+    "pinterest_tags": "#christmaslights #holidaylighting #commercialcontractor #electricalload #printablelog"
+  },
+  {
+    "asin": "B0HNHJBMQC",
+    "slug": "ammo-reloading-cost-calculator",
+    "short_name": "Ammo Reloading Cost & Powder Yield Calculator",
+    "book_title": "Ammo Reloading & Ballistics Log Book",
+    "imprint": "Tactical Precision Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HNHJBMQC",
+    "category_badge": "Handloading & Precision Ballistics",
+    "calc_type": "reloading",
+    "meta_desc": "Free Ammo Reloading Cost-Per-Round & Powder Yield Calculator (7,000 grains/lb) + Printable Load Development & Chronograph Data Sheet PDF.",
+    "pain_headline": "Never Trust Your Memory at the Reloading Bench or the Range",
+    "pain_text": "Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates serious pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in a permanent, bench-tough Ammo Reloading & Ballistics Log Book.",
+    "pdf_title": "AMMO RELOADING & CHRONOGRAPH DATA SHEET (SAMPLE)",
+    "pdf_subtitle": "Load Development, Charge Weight, COAL & Velocity Record",
+    "pdf_fields": [
+      {"id": "company", "label": "Shooter / Bench Name", "placeholder": "Range Bench #1"},
+      {"id": "asset_id", "label": "Caliber & Rifle / Barrel", "placeholder": "6.5 Creedmoor / 24 in 1:8 Twist"},
+      {"id": "extra", "label": "Powder & Primer Lot #", "placeholder": "H4350 / CCI BR-2"}
+    ],
+    "pdf_columns": ["Load #", "Powder (gr)", "Bullet / COAL", "Avg FPS / SD", "Group (MOA)"],
+    "pdf_rows": [
+      ["Load 1", "", "", "", ""],
+      ["Load 2", "", "", "", ""],
+      ["Load 3", "", "", "", ""],
+      ["Load 4", "", "", "", ""],
+      ["Load 5", "", "", "", ""],
+      ["Load 6", "", "", "", ""],
+      ["Load 7", "", "", "", ""],
+      ["Pressure Signs / Notes", "Bolt Lift:", "Ejector Mark:", "Primer Flat:", "Safe [ ]"]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Ammo Reloading Data Sheet PDF + Cost-Per-Round Calculator",
+    "pinterest_tags": "#reloading #handloading #ballistics #longrangeshooting #printablesheet"
+  }
+]
