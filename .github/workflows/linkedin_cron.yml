@@ -2,38 +2,46 @@ name: LinkedIn Auto Post
 
 on:
   schedule:
-    - cron: '13 13 * * *' # Всеки ден в 13:13 UTC (Оптимално за ЕС и САЩ)
-  workflow_dispatch: # Позволява ръчно пускане за тест
-# 🚦 ТУК СЛАГАМЕ СВЕТОФАРА (ЕДНАКЪВ ЗА ВСИЧКИ 5 ФАЙЛА)
+    # Вторник, сряда и четвъртък в 13:17 UTC (пикови B2B часове за САЩ и ЕС)
+    - cron: '17 13 * * 2,3,4'
+  workflow_dispatch:
+
 concurrency: factory_queue
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # Важно: За да може роботът да запише, че е публикувал!
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4 # Използваме най-новата версия на checkout
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5 # Използваме най-новата версия на setup-python
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.x' # Използваме най-новата стабилна версия на Python 3
+          python-version: '3.10'
 
-      - name: Install dependencies
+      - name: 📦 Install dependencies
         run: |
           pip install --upgrade pip
-          pip install requests
+          pip install requests Pillow
 
-      - name: Run automation
+      - name: 🚀 Run KDP LinkedIn Bot
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
         run: python auto_post_linkedin.py
 
-      - name: Commit changes
+      - name: 💾 Save LinkedIn Cooldown State
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add posts_database.json
-          git commit -m "Update post status [skip ci]" || echo "No changes to commit"
-          git push
+          git config --local user.name "LinkedIn KDP Bot"
+          git add kdp_linkedin_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "💼 [Auto] Updated KDP LinkedIn cooldown state [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No changes to commit"
+          fi
