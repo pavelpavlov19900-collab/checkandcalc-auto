@@ -13,17 +13,21 @@
     "pain_text": "Loose inspection sheets get oil-stained, lost on the warehouse floor, or challenged during an accident audit because pages can be backdated. A bound, tamper-evident 120-shift logbook attached to each lift gives inspectors immediate, verifiable proof of daily compliance.",
     "pdf_title": "FORKLIFT DAILY PRE-SHIFT INSPECTION LOG (SAMPLE SHEET)",
     "pdf_subtitle": "OSHA 29 CFR 1910.178(q)(7) Compliant Single-Shift Record",
+    "pdf_sign_label": "Date / Operator Signature",
+    "pdf_notes_label": "DEFECTS / CORRECTIVE ACTIONS / SUPERVISOR NOTES:",
+    "pdf_cta_headline": "TIRED OF LOOSE SHEETS GETTING LOST OR REJECTED IN OSHA AUDITS?",
+    "pdf_col_widths": [38, 66, 18, 18, 52],
     "pdf_fields": [
       {"id": "company", "label": "Company / Warehouse Name", "placeholder": "Acme Logistics LLC"},
       {"id": "asset_id", "label": "Forklift Unit ID / Serial #", "placeholder": "FLT-04 (Toyota 8FGCU25)"},
-      {"id": "extra", "label": "Fuel Type (Electric / Propane / Diesel)", "placeholder": "Propane (LPG)"}
+      {"id": "extra", "label": "Fuel Type (Electric / LPG / Diesel)", "placeholder": "Propane (LPG)"}
     ],
     "pdf_columns": ["Inspection Item", "Visual / Operational Check", "PASS", "FAIL", "Notes / Action"],
     "pdf_rows": [
       ["Tires & Wheels", "Condition, wear, lug nuts, air pressure", "[  ]", "[  ]", ""],
       ["Forks & Mast", "Cracks, bends, locking pins, chains", "[  ]", "[  ]", ""],
       ["Hydraulic System", "Leaks, hoses, lift/tilt/sideshift smooth", "[  ]", "[  ]", ""],
-      ["Brakes & Steering", "Service brake, parking brake, play", "[  ]", "[  ]", ""],
+      ["Brakes & Steering", "Service brake, parking brake, steering play", "[  ]", "[  ]", ""],
       ["Safety Devices", "Horn, backup alarm, strobe, seatbelt", "[  ]", "[  ]", ""],
       ["Fluid / Battery", "Oil, coolant, LPG tank / battery charge", "[  ]", "[  ]", ""],
       ["Overhead Guard", "Structural integrity, load backrest", "[  ]", "[  ]", ""],
@@ -46,6 +50,10 @@
     "pain_text": "One overloaded 15A circuit in wet winter weather triggers callbacks, blown GFCIs, and property liability disputes. Keep every commercial roofline footage, amp draw, timer schedule, and takedown sign-off locked inside one weather-ready bound installation logbook.",
     "pdf_title": "COMMERCIAL HOLIDAY LIGHTING INSTALL & LOAD LOG (SAMPLE)",
     "pdf_subtitle": "Electrical Load, GFCI Verification & Property Sign-Off Sheet",
+    "pdf_sign_label": "Install Date / Lead Tech Sign",
+    "pdf_notes_label": "CIRCUIT PANEL NOTES / CALLBACKS / PROPERTY MANAGER SIGN-OFF:",
+    "pdf_cta_headline": "TIRED OF LOOSE JOB SHEETS GETTING WET OR LOST IN THE WORK TRUCK?",
+    "pdf_col_widths": [50, 36, 32, 48, 26],
     "pdf_fields": [
       {"id": "company", "label": "Installation Company Name", "placeholder": "NorthStar Commercial Lighting"},
       {"id": "asset_id", "label": "Client / Property Address", "placeholder": "Oakridge Plaza - Bldg B"},
@@ -58,8 +66,8 @@
       ["Trees & Canopy Wraps", "", "5mm Mini", "", "[  ]"],
       ["Garland & Wreaths", "", "Warm White", "", "[  ]"],
       ["Walkway / Perimeter", "", "C7 LED", "", "[  ]"],
-      ["Timer / Photocell Check", "ON:      OFF:", "Tested", "Load < 80%", "[  ]"],
-      ["Mid-Season Service Call", "Date:", "Issue:", "Resolved:", "[  ]"],
+      ["Timer / Photocell", "ON:       OFF:", "Tested", "Load < 80% NEC", "[  ]"],
+      ["Mid-Season Service", "Date:", "Issue:", "Resolved:", "[  ]"],
       ["Post-Season Takedown", "Date:", "Storage Bins:", "Client Sign:", "[  ]"]
     ],
     "pinterest_hook": "FREE PRINTABLE: Commercial Holiday Lighting Amp-Load Calculator & Install Log PDF",
@@ -79,6 +87,10 @@
     "pain_text": "Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates serious pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in a permanent, bench-tough Ammo Reloading & Ballistics Log Book.",
     "pdf_title": "AMMO RELOADING & CHRONOGRAPH DATA SHEET (SAMPLE)",
     "pdf_subtitle": "Load Development, Charge Weight, COAL & Velocity Record",
+    "pdf_sign_label": "Range Date / Temp & Wind",
+    "pdf_notes_label": "PRESSURE SIGNS / BRASS FIRING COUNT / BENCH & RANGE NOTES:",
+    "pdf_cta_headline": "TIRED OF WIND BLOWING AWAY LOOSE RANGE CARDS & LOAD RECIPES?",
+    "pdf_col_widths": [36, 30, 46, 42, 38],
     "pdf_fields": [
       {"id": "company", "label": "Shooter / Bench Name", "placeholder": "Range Bench #1"},
       {"id": "asset_id", "label": "Caliber & Rifle / Barrel", "placeholder": "6.5 Creedmoor / 24 in 1:8 Twist"},
@@ -93,7 +105,7 @@
       ["Load 5", "", "", "", ""],
       ["Load 6", "", "", "", ""],
       ["Load 7", "", "", "", ""],
-      ["Pressure Signs / Notes", "Bolt Lift:", "Ejector Mark:", "Primer Flat:", "Safe [ ]"]
+      ["Pressure Check", "Bolt Lift:", "Ejector Mark:", "Primer Flat:", "Safe  [  ]"]
     ],
     "pinterest_hook": "FREE PRINTABLE: Ammo Reloading Data Sheet PDF + Cost-Per-Round Calculator",
     "pinterest_tags": "#reloading #handloading #ballistics #longrangeshooting #printablesheet"
