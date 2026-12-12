@@ -51,8 +51,8 @@ TOOL_TEMPLATE = """<!DOCTYPE html>
     .stat.danger strong { color: #f87171; }
     .calc-note { margin-top: 12px; font-size: 0.88rem; color: #94a3b8; }
     .kdp-cta { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #f59e0b; border-radius: 16px; padding: 26px; margin: 26px 0; }
-    .kdp-cta-inner { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-    .kdp-cover { width: 155px; max-width: 100%; border-radius: 8px; border: 1px solid #475569; box-shadow: 0 14px 30px rgba(0,0,0,0.6); flex-shrink: 0; }
+    .kdp-cta-inner { display: flex; flex-direction: column; gap: 20px; }
+    .kdp-cover { width: 100%; height: auto; border-radius: 12px; border: 1px solid #475569; box-shadow: 0 14px 30px rgba(0,0,0,0.6); display: block; }
     .kdp-cta-body { flex: 1; min-width: 240px; }
     .kdp-cta .tag { font-size: 0.75rem; font-weight: 800; color: #fbbf24; letter-spacing: 1.4px; text-transform: uppercase; }
     .kdp-cta h2 { margin: 8px 0 10px; color: #ffffff; font-size: 1.45rem; }
@@ -67,12 +67,12 @@ TOOL_TEMPLATE = """<!DOCTYPE html>
     #qrHidden { display: none; }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: #0f172a; border: 2px solid #f59e0b; border-radius: 18px; max-width: 580px; width: 100%; padding: 26px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
+    .modal-box { background: #0f172a; border: 2px solid #f59e0b; border-radius: 18px; max-width: 600px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
     .modal-close { position: absolute; top: 12px; right: 14px; background: transparent; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; line-height: 1; }
     .modal-close:hover { color: #ffffff; }
     .modal-ok { display: inline-block; background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid #22c55e; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 12px; }
-    .modal-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .modal-cover { width: 110px; border-radius: 6px; border: 1px solid #334155; flex-shrink: 0; }
+    .modal-row { display: flex; flex-direction: column; gap: 14px; }
+    .modal-cover { width: 100%; height: auto; border-radius: 10px; border: 1px solid #334155; display: block; }
     .modal-content { flex: 1; min-width: 220px; }
     .modal-content h3 { margin: 0 0 8px; color: #ffffff; font-size: 1.25rem; }
     .modal-content p { margin: 0 0 16px; color: #cbd5e1; font-size: 0.93rem; }
@@ -376,8 +376,8 @@ HUB_TEMPLATE = """<!DOCTYPE html>
     .fbtn.active { background: #22c55e; color: #020617; border-color: #22c55e; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 20px; }
     .card { background: #020617; border: 1px solid #1f2937; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
-    .hub-cover { width: 68px; border-radius: 6px; border: 1px solid #334155; flex-shrink: 0; }
+    .card-top { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .hub-cover { width: 100%; height: auto; border-radius: 10px; border: 1px solid #334155; display: block; }
     .card h2 { margin: 6px 0; color: #93c5fd; font-size: 1.12rem; }
     .card p { color: #94a3b8; font-size: 0.88rem; margin: 0; }
     .badge { display: inline-block; font-size: 0.7rem; color: #86efac; border: 1px solid #22c55e; padding: 2px 8px; border-radius: 999px; width: fit-content; }
