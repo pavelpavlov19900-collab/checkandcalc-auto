@@ -444,6 +444,37 @@ def build_linkedin_copy(book: dict, hook_idx: int, comment_idx: int) -> dict:
     }
 
 
+def get_linkedin_access_token() -> str:
+    refresh_token = os.environ.get("LINKEDIN_REFRESH_TOKEN", "").strip()
+    client_id = os.environ.get("LINKEDIN_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("LINKEDIN_CLIENT_SECRET", "").strip()
+    direct_token = os.environ.get("LINKEDIN_ACCESS_TOKEN", "").strip()
+
+    if refresh_token and client_id and client_secret:
+        try:
+            resp = requests.post(
+                "https://www.linkedin.com/oauth/v2/accessToken",
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                data={
+                    "grant_type": "refresh_token",
+                    "refresh_token": refresh_token,
+                    "client_id": client_id,
+                    "client_secret": client_secret,
+                },
+                timeout=25,
+            )
+            if resp.ok and resp.json().get("access_token"):
+                print("🔑 Refreshed LinkedIn OAuth access token automatically.")
+                return resp.json()["access_token"]
+            print(f"⚠️ LinkedIn refresh failed ({resp.status_code}) -> falling back to LINKEDIN_ACCESS_TOKEN")
+        except Exception as e:
+            print(f"⚠️ LinkedIn refresh error: {e} -> falling back to LINKEDIN_ACCESS_TOKEN")
+
+    if not direct_token:
+        raise RuntimeError("Missing LINKEDIN_ACCESS_TOKEN in GitHub Secrets.")
+    return direct_token
+
+
 def upload_image_bytes(img_bytes: bytes, token: str) -> str | None:
     headers = {
         "Authorization": f"Bearer {token}",
@@ -539,8 +570,8 @@ def main():
         print("🧪 LinkedIn DRY RUN OK.")
         return
 
-    if not ACCESS_TOKEN:
-        raise RuntimeError("Missing LINKEDIN_ACCESS_TOKEN in GitHub Secrets.")
+    global ACCESS_TOKEN
+    ACCESS_TOKEN = get_linkedin_access_token()
 
     if os.getenv("GITHUB_EVENT_NAME") == "schedule":
         jitter = random.randint(25, 145)
