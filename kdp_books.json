@@ -872,5 +872,55 @@
     ],
     "pinterest_hook": "FREE PRINTABLE: Long-Range Rifle DOPE & Ballistics Sheet PDF + MIL/MOA Calculator",
     "pinterest_tags": "#longrangeshooting #precisionrifle #ballistics #DOPEcard #PRS"
+  },
+  {
+    "asin": "B0HNJYD8CN",
+    "slug": "fire-extinguisher-nfpa-10-calculator",
+    "short_name": "NFPA 10 Fire Extinguisher & Exit Light Calculator",
+    "book_title": "Fire Extinguisher & Life Safety Log (NFPA 10 & OSHA Compliant)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HNJYD8CN",
+    "category_badge": "NFPA 10 & OSHA 1910.157",
+    "meta_desc": "Free NFPA 10 Fire Extinguisher & NFPA 101 Emergency Lighting Inspection Calculator + Printable Monthly & Annual Life Safety Checklist PDF.",
+    "pain_headline": "Pass Fire Marshal & OSHA 1910.157 Inspections Without a Single Citation",
+    "pain_text": "Paper tags tear off extinguishers and loose clipboards go missing before Fire Marshal audits. Keep every monthly extinguisher check, 30-second exit sign push-test, and 90-minute annual battery test bound in one NFPA 10 & OSHA register.",
+    "calculator": {
+      "button_text": "Calculate Annual Life Safety Checks",
+      "note": "NFPA 10 mandates monthly fire extinguisher checks; NFPA 101 mandates monthly 30-second tests and an annual 90-minute discharge test for emergency lights & exit signs.",
+      "inputs": [
+        {"id": "ext", "label": "Fire Extinguishers on Site", "default": 15, "min": 1},
+        {"id": "lights", "label": "Emergency Lights & Exit Signs", "default": 20, "min": 1},
+        {"id": "fine", "label": "OSHA Serious Citation ($)", "default": 16131, "min": 1000}
+      ],
+      "outputs": [
+        {"label": "Mandatory Monthly Checks / Yr", "formula": "(ext + lights) * 12", "format": "int"},
+        {"label": "Annual Maintenance / 90-Min Tests", "formula": "ext + lights", "format": "int"},
+        {"label": "Per-Violation OSHA Exposure", "formula": "fine", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "FIRE EXTINGUISHER & LIFE SAFETY INSPECTION LOG (SAMPLE)",
+    "pdf_subtitle": "NFPA 10, NFPA 101 & OSHA 1910.157 Monthly / Annual Checklist",
+    "pdf_sign_label": "Date / Safety Inspector Sign",
+    "pdf_notes_label": "6-YEAR MAINTENANCE / HYDROSTATIC TEST DUE DATES / DEFICIENCIES:",
+    "pdf_cta_headline": "STOP RISKING FIRE MARSHAL CITATIONS ON MISSING PAPER TAGS",
+    "pdf_col_widths": [34, 58, 22, 22, 56],
+    "pdf_fields": [
+      {"id": "company", "label": "Facility / Building Name", "placeholder": "Harbor View Office Park"},
+      {"id": "asset_id", "label": "Floor / Wing / Fire Zone", "placeholder": "Floor 1 & Main Egress"},
+      {"id": "extra", "label": "Inspection Month / Type", "placeholder": "Monthly 30-Sec / Annual"}
+    ],
+    "pdf_columns": ["Unit / Loc #", "NFPA 10 & Exit Light Check", "PASS", "FAIL", "Tag / Corrective Action"],
+    "pdf_rows": [
+      ["Extinguisher #1", "Gauge in green, pin/seal intact, clear access", "[  ]", "[  ]", ""],
+      ["Extinguisher #2", "No rust/dents, hose clear, tag signed", "[  ]", "[  ]", ""],
+      ["Extinguisher #3", "Mounted properly, visible sign, full weight", "[  ]", "[  ]", ""],
+      ["Extinguisher #4", "Gauge in green, pin/seal intact, clear access", "[  ]", "[  ]", ""],
+      ["Exit Sign #1", "Illuminated, 30-sec test button PASS", "[  ]", "[  ]", ""],
+      ["Exit Sign #2", "Illuminated, 30-sec test button PASS", "[  ]", "[  ]", ""],
+      ["Emerg. Light #1", "30-sec monthly / 90-min annual battery test", "[  ]", "[  ]", ""],
+      ["Emerg. Light #2", "Lamp heads aimed at egress, lens intact", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: NFPA 10 Fire Extinguisher & Exit Light Inspection Log PDF + Calculator",
+    "pinterest_tags": "#NFPA10 #firesafety #OSHA #facilitymanagement #safetychecklist"
   }
 ]
