@@ -1,0 +1,44 @@
+name: 🏭 KDP Auto-Builder
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'kdp_books.json'
+      - 'build_kdp_tools.py'
+  workflow_dispatch:
+
+concurrency: factory_queue
+
+permissions:
+  contents: write
+
+jobs:
+  build-kdp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout repo
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: 🛠️ Build KDP Tools & Sitemap
+        run: |
+          python build_kdp_tools.py
+          python sitemap_builder.py
+
+      - name: 🚀 Commit & Deploy
+        run: |
+          git config --global user.name "KDP Builder Bot"
+          git config --global user.email "builder@checkandcalc.com"
+          git add tools/ go/ sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "🤖 [Auto] Rebuilt KDP tools, PDFs & sitemap"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "Няма нови промени за качване."
+          fi
