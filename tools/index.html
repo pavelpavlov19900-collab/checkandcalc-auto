@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free B2B Compliance Calculators & Printable PDF Log Sheets | Check&amp;Calc</title>
-  <meta name="description" content="Free interactive calculators and custom printable PDF log sheets for OSHA forklift inspections, commercial holiday lighting, and ammo reloading.">
+  <title>Free B2B Compliance Calculators &amp; Printable PDF Log Sheets | Check&amp;Calc</title>
+  <meta name="description" content="Free interactive B2B compliance calculators and custom printable PDF log sheets for OSHA, NFPA 80, FMCSA, DEA, USDA NOP, and tactical ballistics.">
   <link rel="icon" type="image/png" href="https://checkandcalc.com/favicon.png" />
   <link rel="canonical" href="https://checkandcalc.com/tools/index.html" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LXJ2T5DJZH"></script>
@@ -16,14 +16,19 @@
   </script>
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e5e7eb; }
-    .container { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 32px 16px; }
     h1 { color: #f8fafc; margin-bottom: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 26px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; }
+    .fbtn { background: #020617; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.85rem; }
+    .fbtn.active { background: #22c55e; color: #020617; border-color: #22c55e; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 20px; }
     .card { background: #020617; border: 1px solid #1f2937; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h2 { margin: 8px 0; color: #93c5fd; font-size: 1.2rem; }
-    .card p { color: #94a3b8; font-size: 0.92rem; }
-    .badge { display: inline-block; font-size: 0.72rem; color: #86efac; border: 1px solid #22c55e; padding: 3px 8px; border-radius: 999px; width: fit-content; }
-    .btn { display: inline-block; margin-top: 14px; background: #22c55e; color: #020617; font-weight: 800; padding: 10px 16px; border-radius: 999px; text-decoration: none; text-align: center; }
+    .card-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
+    .hub-cover { width: 68px; border-radius: 6px; border: 1px solid #334155; flex-shrink: 0; }
+    .card h2 { margin: 6px 0; color: #93c5fd; font-size: 1.12rem; }
+    .card p { color: #94a3b8; font-size: 0.88rem; margin: 0; }
+    .badge { display: inline-block; font-size: 0.7rem; color: #86efac; border: 1px solid #22c55e; padding: 2px 8px; border-radius: 999px; width: fit-content; }
+    .btn { display: inline-block; margin-top: 16px; background: #22c55e; color: #020617; font-weight: 800; padding: 10px 16px; border-radius: 999px; text-decoration: none; text-align: center; }
     .back { color: #93c5fd; text-decoration: none; font-size: 0.9rem; }
   </style>
 </head>
@@ -32,33 +37,243 @@
     <a class="back" href="../index.html">← Back to Check&amp;Calc Home</a>
     <h1>🧰 Free Pro Calculators &amp; Printable PDF Log Sheets</h1>
     <p style="color:#94a3b8;">Zero sign-up. Calculate specs in seconds and generate custom printable PDF compliance sheets directly in your browser.</p>
-    <div class="grid">
-      
-        <div class="card">
+    <div class="filters">
+      <button class="fbtn active" onclick="filterCards('all', this)">All Tools (17)</button>
+      <button class="fbtn" onclick="filterCards('Industrial Safety Press', this)">Industrial &amp; B2B</button>
+      <button class="fbtn" onclick="filterCards('Clinical Compliance Press', this)">Clinical &amp; DEA</button>
+      <button class="fbtn" onclick="filterCards('Tactical Precision Press', this)">Tactical &amp; Ballistics</button>
+    </div>
+    <div class="grid" id="toolGrid">
+        <div class="card" data-imprint="Industrial Safety Press">
           <div>
-            <span class="badge">OSHA 29 CFR 1910.178 Compliance</span>
-            <h2>Forklift OSHA Log & Risk Calculator</h2>
-            <p>Free OSHA Forklift Inspection Calculator & Printable Daily Pre-Shift Checklist PDF. Calculate required inspections, logbooks, and citation exposure.</p>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">OSHA 29 CFR 1910.178</span>
+                <h2>Forklift OSHA Log & Risk Calculator</h2>
+              </div>
+            </div>
+            <p>Free OSHA Forklift Inspection Calculator & Printable Daily Pre-Shift Checklist PDF. Estimate annual inspections, logbooks, and OSHA citation exposure.</p>
           </div>
           <a class="btn" href="forklift-osha-compliance-calculator.html">Open Tool &amp; Free PDF →</a>
         </div>
-        <div class="card">
+        <div class="card" data-imprint="Industrial Safety Press">
           <div>
-            <span class="badge">Commercial Electrical & Lighting Pros</span>
-            <h2>Holiday Lighting Amp-Load & Job Estimator</h2>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Commercial Lighting Pros</span>
+                <h2>Holiday Lighting Amp-Load & Job Estimator</h2>
+              </div>
+            </div>
             <p>Free Commercial Holiday Lighting Wattage, Amp-Load & Circuit Calculator + Printable Installation Log PDF. Prevent tripped breakers under the 80% NEC rule.</p>
           </div>
           <a class="btn" href="holiday-lighting-load-estimator.html">Open Tool &amp; Free PDF →</a>
         </div>
-        <div class="card">
+        <div class="card" data-imprint="Tactical Precision Press">
           <div>
-            <span class="badge">Handloading & Precision Ballistics</span>
-            <h2>Ammo Reloading Cost & Powder Yield Calculator</h2>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Handloading & Ballistics</span>
+                <h2>Ammo Reloading Cost & Powder Yield Calculator</h2>
+              </div>
+            </div>
             <p>Free Ammo Reloading Cost-Per-Round & Powder Yield Calculator (7,000 grains/lb) + Printable Load Development & Chronograph Data Sheet PDF.</p>
           </div>
           <a class="btn" href="ammo-reloading-cost-calculator.html">Open Tool &amp; Free PDF →</a>
         </div>
-    </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">NFPA 110 & Emergency Power</span>
+                <h2>Standby Generator Fuel Burn & Service Calculator</h2>
+              </div>
+            </div>
+            <p>Free Standby Generator Fuel Consumption Calculator & Printable Emergency Generator Maintenance Log PDF for commercial and home backup power.</p>
+          </div>
+          <a class="btn" href="standby-generator-fuel-maintenance-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Slip-and-Fall Defense Compliance</span>
+                <h2>Commercial Snow Plow Salt & Liability Calculator</h2>
+              </div>
+            </div>
+            <p>Free Commercial De-Icing Salt Application Calculator & Printable Snow Plow Liability Log PDF. Defend against slip-and-fall lawsuits with audit-ready records.</p>
+          </div>
+          <a class="btn" href="snow-plow-salt-liability-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">IRS 501(c)(3) Nonprofit Audit</span>
+                <h2>501(c)(3) Charity Gala & Quid Pro Quo Calculator</h2>
+              </div>
+            </div>
+            <p>Free 501(c)(3) Silent Auction Tax-Deductible & Quid Pro Quo Calculator + Printable Nonprofit Gala Audit Ledger PDF for treasurers.</p>
+          </div>
+          <a class="btn" href="charity-auction-501c3-tax-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">14 to 90-Day FIFO Preparedness</span>
+                <h2>Emergency Food & Water FIFO Stockpile Calculator</h2>
+              </div>
+            </div>
+            <p>Free Emergency Food Calorie & Water Supply Calculator + Printable FIFO Stockpile Rotation & Expiration Tracker PDF.</p>
+          </div>
+          <a class="btn" href="emergency-food-water-fifo-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">OSHA Temp Onboarding Compliance</span>
+                <h2>Warehouse Seasonal Safety Training Calculator</h2>
+              </div>
+            </div>
+            <p>Free Warehouse Temp Worker Safety Onboarding & PPE Cost Calculator + Printable OSHA Training Sign-Off Register PDF.</p>
+          </div>
+          <a class="btn" href="warehouse-safety-training-onboarding-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Horology & Insurance Provenance</span>
+                <h2>Watch Collector Insurance & Accuracy Calculator</h2>
+              </div>
+            </div>
+            <p>Free Watch Collection Insurance Value, Service Reserve & Timegrapher Drift Calculator + Printable Horology Provenance Log PDF.</p>
+          </div>
+          <a class="btn" href="watch-collector-portfolio-drift-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Food Safety & EPA IPM Compliance</span>
+                <h2>Commercial Pest Control & IPM Audit Calculator</h2>
+              </div>
+            </div>
+            <p>Free Commercial IPM Trap Inspection & EPA Chemical Mix Calculator + Printable Pest Control Inspection Log PDF for food facilities.</p>
+          </div>
+          <a class="btn" href="commercial-pest-control-ipm-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">USDA Scrapie & Herd Compliance</span>
+                <h2>Goat Kidding, Scrapie Tag & Herd Calculator</h2>
+              </div>
+            </div>
+            <p>Free Goat Kidding Season, Scrapie Ear Tag & Gestation Calculator + Printable Quad Birth & Medication Withdrawal Log PDF.</p>
+          </div>
+          <a class="btn" href="goat-kidding-gestation-herd-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">FMCSA 49 CFR Part 396</span>
+                <h2>Diesel Fleet PM & FMCSA 49 CFR 396 Calculator</h2>
+              </div>
+            </div>
+            <p>Free Heavy-Duty Diesel Fleet PM Interval & Cost Calculator + Printable FMCSA 49 CFR Part 396 Mechanic Maintenance Log PDF.</p>
+          </div>
+          <a class="btn" href="diesel-mechanic-fmcsa-pm-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Health Dept Wastewater Compliance</span>
+                <h2>Commercial Septic Pumping & Inspection Calculator</h2>
+              </div>
+            </div>
+            <p>Free Commercial Septic Tank Pumping Interval Calculator & Printable Onsite Wastewater Inspection Log PDF for health department compliance.</p>
+          </div>
+          <a class="btn" href="commercial-septic-tank-pumping-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">USDA NOP 7 CFR 205 & FSMA</span>
+                <h2>USDA NOP Organic Harvest & Mass Balance Calculator</h2>
+              </div>
+            </div>
+            <p>Free USDA NOP Organic Mass Balance & Lot Traceability Calculator + Printable Organic Harvest Audit & Cleanout Log PDF.</p>
+          </div>
+          <a class="btn" href="organic-farm-harvest-mass-balance-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Industrial Safety Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">NFPA 80 Fire & Life Safety</span>
+                <h2>NFPA 80 Fire Door 13-Point Audit Calculator</h2>
+              </div>
+            </div>
+            <p>Free NFPA 80 Fire Door Inspection Hours & CAPA Repair Budget Calculator + Printable 13-Point Swinging Fire Door Checklist PDF.</p>
+          </div>
+          <a class="btn" href="nfpa-80-fire-door-inspection-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Clinical Compliance Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">DEA 21 CFR Part 1304 Clinic Audit</span>
+                <h2>DEA 21 CFR 1304 Narcotics Count Calculator</h2>
+              </div>
+            </div>
+            <p>Free DEA Controlled Substance Perpetual Inventory & Shift Count Calculator + Printable Narcotics Count & Witnessed Waste Log PDF.</p>
+          </div>
+          <a class="btn" href="dea-controlled-substance-count-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div>
+        <div class="card" data-imprint="Tactical Precision Press">
+          <div>
+            <div class="card-top">
+              
+              <div>
+                <span class="badge">Precision Rifle & DOPE Data</span>
+                <h2>Long-Range MIL / MOA & Barrel Life Calculator</h2>
+              </div>
+            </div>
+            <p>Free Long-Range Shooting MOA & MIL Scope Adjustment + Barrel Round-Count Calculator with Printable Cold-Bore DOPE Sheet PDF.</p>
+          </div>
+          <a class="btn" href="long-range-ballistics-moa-mil-calculator.html">Open Tool &amp; Free PDF →</a>
+        </div></div>
   </div>
+  <script>
+    function filterCards(imprint, btn) {
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#toolGrid .card').forEach(c => {
+        c.style.display = (imprint === 'all' || c.dataset.imprint === imprint) ? 'flex' : 'none';
+      });
+    }
+  </script>
 </body>
 </html>

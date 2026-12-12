@@ -44,17 +44,31 @@
     .stat.danger strong { color: #f87171; }
     .calc-note { margin-top: 12px; font-size: 0.88rem; color: #94a3b8; }
     .kdp-cta { background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid #f59e0b; border-radius: 16px; padding: 26px; margin: 26px 0; }
-    .kdp-cta-inner { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-    .kdp-cover { width: 135px; max-width: 100%; border-radius: 8px; border: 1px solid #475569; box-shadow: 0 12px 28px rgba(0,0,0,0.55); flex-shrink: 0; }
+    .kdp-cta-inner { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .kdp-cover { width: 155px; max-width: 100%; border-radius: 8px; border: 1px solid #475569; box-shadow: 0 14px 30px rgba(0,0,0,0.6); flex-shrink: 0; }
     .kdp-cta-body { flex: 1; min-width: 240px; }
     .kdp-cta .tag { font-size: 0.75rem; font-weight: 800; color: #fbbf24; letter-spacing: 1.4px; text-transform: uppercase; }
     .kdp-cta h2 { margin: 8px 0 10px; color: #ffffff; font-size: 1.45rem; }
-    .kdp-cta p { color: #cbd5e1; margin: 0 0 18px; }
+    .kdp-cta p { color: #cbd5e1; margin: 0 0 12px; }
+    .cta-bullets { list-style: none; padding: 0; margin: 0 0 18px; }
+    .cta-bullets li { font-size: 0.92rem; color: #e2e8f0; margin-bottom: 5px; }
+    .cta-bullets li::before { content: "✔ "; color: #22c55e; font-weight: 900; }
     .amazon-btn { display: inline-block; background: #f59e0b; color: #020617 !important; padding: 14px 26px; border-radius: 10px; font-weight: 900; text-decoration: none; font-size: 1rem; transition: 0.2s; }
     .amazon-btn:hover { background: #fbbf24; transform: translateY(-2px); }
     footer { border-top: 1px solid #1f2937; background: #020617; padding: 20px 0; font-size: 0.85rem; color: #64748b; text-align: center; }
     footer a { color: #94a3b8; text-decoration: none; }
     #qrHidden { display: none; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #0f172a; border: 2px solid #f59e0b; border-radius: 18px; max-width: 580px; width: 100%; padding: 26px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
+    .modal-close { position: absolute; top: 12px; right: 14px; background: transparent; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+    .modal-close:hover { color: #ffffff; }
+    .modal-ok { display: inline-block; background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid #22c55e; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 12px; }
+    .modal-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .modal-cover { width: 110px; border-radius: 6px; border: 1px solid #334155; flex-shrink: 0; }
+    .modal-content { flex: 1; min-width: 220px; }
+    .modal-content h3 { margin: 0 0 8px; color: #ffffff; font-size: 1.25rem; }
+    .modal-content p { margin: 0 0 16px; color: #cbd5e1; font-size: 0.93rem; }
   </style>
 </head>
 <body>
@@ -62,9 +76,9 @@
     <div class="container">
       <nav>
         <a href="../index.html">← Check&amp;Calc Home</a>
-        <a href="index.html">All Pro B2B Tools &amp; Printable Logs</a>
+        <a href="index.html">All Pro Tools &amp; Printable Logs</a>
       </nav>
-      <span class="badge">Handloading & Precision Ballistics</span>
+      <span class="badge">Handloading & Ballistics</span>
       <h1>Ammo Reloading Cost & Powder Yield Calculator</h1>
       <p class="lead">Free Ammo Reloading Cost-Per-Round & Powder Yield Calculator (7,000 grains/lb) + Printable Load Development & Chronograph Data Sheet PDF.</p>
     </div>
@@ -74,60 +88,15 @@
     <div class="container">
       <section class="card">
         <h2>1. Interactive Calculator</h2>
-        
-      <div class="calc-grid">
-        <div>
-          <label for="r_powder_cost">Powder Cost per 1 lb ($)</label>
-          <input id="r_powder_cost" type="number" value="48" step="0.5" min="1">
-        </div>
-        <div>
-          <label for="r_grains">Powder Charge Weight (Grains / Round)</label>
-          <input id="r_grains" type="number" value="42.5" step="0.1" min="1">
-        </div>
-        <div>
-          <label for="r_bullet_100">Bullets Cost per 100 ($)</label>
-          <input id="r_bullet_100" type="number" value="44" step="0.5" min="1">
-        </div>
-        <div>
-          <label for="r_primer_1000">Primers Cost per 1,000 ($)</label>
-          <input id="r_primer_1000" type="number" value="85" step="1" min="1">
-        </div>
-        <div>
-          <label for="r_brass_100">Brass Cost per 100 ($)</label>
-          <input id="r_brass_100" type="number" value="90" step="1" min="0">
-        </div>
-        <div>
-          <label for="r_brass_uses">Reload Cycles per Brass Case</label>
-          <input id="r_brass_uses" type="number" value="6" min="1">
-        </div>
-        <div>
-          <label for="r_factory_20">Factory Match Ammo Cost (per 20-rd Box $)</label>
-          <input id="r_factory_20" type="number" value="38" step="0.5" min="1">
-        </div>
-      </div>
-      <button class="primary" onclick="runCalc()">Calculate Cost Per Round & Savings</button>
-      <div id="calcOutput" class="result-box"></div>
-    
+        <div class="calc-grid"><div><label for="c_powder">Powder Cost ($ / 1 lb)</label><input id="c_powder" type="number" value="48" min="1" step="0.5"></div><div><label for="c_grains">Charge Weight (Grains)</label><input id="c_grains" type="number" value="42.5" min="1" step="0.1"></div><div><label for="c_bullet100">Bullets ($ / 100)</label><input id="c_bullet100" type="number" value="44" min="1" step="0.5"></div><div><label for="c_primer1000">Primers ($ / 1,000)</label><input id="c_primer1000" type="number" value="85" min="1"></div><div><label for="c_brass100">Brass ($ / 100)</label><input id="c_brass100" type="number" value="90" min="0"></div><div><label for="c_uses">Reload Cycles / Brass</label><input id="c_uses" type="number" value="6" min="1"></div><div><label for="c_factory20">Factory Match Box ($ / 20)</label><input id="c_factory20" type="number" value="38" min="1" step="0.5"></div></div>
+        <button class="primary" onclick="runCalc()">Calculate Cost Per Round & Savings</button>
+        <div id="calcOutput" class="result-box"></div>
       </section>
 
       <section class="card">
         <h2>2. Generate Your Free Custom Printable PDF Sheet</h2>
         <p style="color:#94a3b8; margin-top:0;">Enter your details below to instantly generate a clean, printer-ready 1-page PDF log sheet right in your browser (no sign-up, 100% private).</p>
-        <div class="calc-grid">
-          
-            <div>
-              <label for="pdf_company">Shooter / Bench Name</label>
-              <input id="pdf_company" type="text" placeholder="Range Bench #1">
-            </div>
-            <div>
-              <label for="pdf_asset_id">Caliber & Rifle / Barrel</label>
-              <input id="pdf_asset_id" type="text" placeholder="6.5 Creedmoor / 24 in 1:8 Twist">
-            </div>
-            <div>
-              <label for="pdf_extra">Powder & Primer Lot #</label>
-              <input id="pdf_extra" type="text" placeholder="H4350 / CCI BR-2">
-            </div>
-        </div>
+        <div class="calc-grid"><div><label for="pdf_company">Shooter / Bench Name</label><input id="pdf_company" type="text" placeholder="Range Bench #1"></div><div><label for="pdf_asset_id">Caliber & Rifle / Barrel</label><input id="pdf_asset_id" type="text" placeholder="6.5 Creedmoor / 24 in 1:8"></div><div><label for="pdf_extra">Powder & Primer Lot #</label><input id="pdf_extra" type="text" placeholder="H4350 / CCI BR-2"></div></div>
         <button class="primary" onclick="downloadCustomPDF()">📄 Download Custom Printable PDF</button>
         <div id="qrHidden"></div>
       </section>
@@ -138,7 +107,8 @@
           <div class="kdp-cta-body">
             <div class="tag">Tactical Precision Press · AUDIT-READY PAPERBACK</div>
             <h2>Never Trust Your Memory at the Reloading Bench or the Range</h2>
-            <p>Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates serious pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in a permanent, bench-tough Ammo Reloading & Ballistics Log Book.</p>
+            <p>Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in one bench-tough bound logbook.</p>
+            <ul class="cta-bullets"><li>Audit-ready structured layout with crisp high-contrast print</li><li>Tamper-evident bound paperback — no lost or wet loose sheets</li><li>Fast, reliable shipping with Amazon Prime</li></ul>
             <a class="amazon-btn" href="../go/B0HNHJBMQC/index.html" target="_blank" rel="noopener">📘 View Ammo Reloading & Ballistics Log Book on Amazon →</a>
           </div>
         </div>
@@ -146,52 +116,80 @@
     </div>
   </main>
 
+  <div id="pdfModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <span class="modal-ok">✅ Your Custom PDF Sheet is Downloading!</span>
+      <div class="modal-row">
+        
+        <div class="modal-content">
+          <h3>Need a Full Bound Logbook Instead of Loose Pages?</h3>
+          <p>Skip printing single sheets every week. Order the bound <strong>Ammo Reloading & Ballistics Log Book</strong> on Amazon — structured, durable, and ready for daily field or audit use.</p>
+          <a class="amazon-btn" href="../go/B0HNHJBMQC/index.html" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','kdp_modal_amazon_click',{book_asin:'B0HNHJBMQC'});}">📘 Order Bound Paperback on Amazon →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
-      <a href="../index.html">Home</a> · <a href="index.html">All Printable B2B Logs</a> · <a href="../privacy.html">Privacy</a>
+      <a href="../index.html">Home</a> · <a href="index.html">All Printable Logs</a> · <a href="../privacy.html">Privacy</a>
     </div>
   </footer>
 
   <script>
-    const BOOK_CONFIG = {"asin": "B0HNHJBMQC", "slug": "ammo-reloading-cost-calculator", "short_name": "Ammo Reloading Cost & Powder Yield Calculator", "book_title": "Ammo Reloading & Ballistics Log Book", "imprint": "Tactical Precision Press", "amazon_url": "https://www.amazon.com/dp/B0HNHJBMQC", "category_badge": "Handloading & Precision Ballistics", "calc_type": "reloading", "meta_desc": "Free Ammo Reloading Cost-Per-Round & Powder Yield Calculator (7,000 grains/lb) + Printable Load Development & Chronograph Data Sheet PDF.", "pain_headline": "Never Trust Your Memory at the Reloading Bench or the Range", "pain_text": "Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates serious pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in a permanent, bench-tough Ammo Reloading & Ballistics Log Book.", "pdf_title": "AMMO RELOADING & CHRONOGRAPH DATA SHEET (SAMPLE)", "pdf_subtitle": "Load Development, Charge Weight, COAL & Velocity Record", "pdf_sign_label": "Range Date / Temp & Wind", "pdf_notes_label": "PRESSURE SIGNS / BRASS FIRING COUNT / BENCH & RANGE NOTES:", "pdf_cta_headline": "TIRED OF WIND BLOWING AWAY LOOSE RANGE CARDS & LOAD RECIPES?", "pdf_col_widths": [36, 30, 46, 42, 38], "pdf_fields": [{"id": "company", "label": "Shooter / Bench Name", "placeholder": "Range Bench #1"}, {"id": "asset_id", "label": "Caliber & Rifle / Barrel", "placeholder": "6.5 Creedmoor / 24 in 1:8 Twist"}, {"id": "extra", "label": "Powder & Primer Lot #", "placeholder": "H4350 / CCI BR-2"}], "pdf_columns": ["Load #", "Powder (gr)", "Bullet / COAL", "Avg FPS / SD", "Group (MOA)"], "pdf_rows": [["Load 1", "", "", "", ""], ["Load 2", "", "", "", ""], ["Load 3", "", "", "", ""], ["Load 4", "", "", "", ""], ["Load 5", "", "", "", ""], ["Load 6", "", "", "", ""], ["Load 7", "", "", "", ""], ["Pressure Check", "Bolt Lift:", "Ejector Mark:", "Primer Flat:", "Safe  [  ]"]], "pinterest_hook": "FREE PRINTABLE: Ammo Reloading Data Sheet PDF + Cost-Per-Round Calculator", "pinterest_tags": "#reloading #handloading #ballistics #longrangeshooting #printablesheet"};
+    const BOOK_CONFIG = {"asin": "B0HNHJBMQC", "slug": "ammo-reloading-cost-calculator", "short_name": "Ammo Reloading Cost & Powder Yield Calculator", "book_title": "Ammo Reloading & Ballistics Log Book", "imprint": "Tactical Precision Press", "amazon_url": "https://www.amazon.com/dp/B0HNHJBMQC", "category_badge": "Handloading & Ballistics", "meta_desc": "Free Ammo Reloading Cost-Per-Round & Powder Yield Calculator (7,000 grains/lb) + Printable Load Development & Chronograph Data Sheet PDF.", "pain_headline": "Never Trust Your Memory at the Reloading Bench or the Range", "pain_text": "Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in one bench-tough bound logbook.", "calculator": {"button_text": "Calculate Cost Per Round & Savings", "note": "Uses exact 7,000 grains per pound. Always verify charges against published reloading manuals.", "inputs": [{"id": "powder", "label": "Powder Cost ($ / 1 lb)", "default": 48, "min": 1, "step": 0.5}, {"id": "grains", "label": "Charge Weight (Grains)", "default": 42.5, "min": 1, "step": 0.1}, {"id": "bullet100", "label": "Bullets ($ / 100)", "default": 44, "min": 1, "step": 0.5}, {"id": "primer1000", "label": "Primers ($ / 1,000)", "default": 85, "min": 1}, {"id": "brass100", "label": "Brass ($ / 100)", "default": 90, "min": 0}, {"id": "uses", "label": "Reload Cycles / Brass", "default": 6, "min": 1}, {"id": "factory20", "label": "Factory Match Box ($ / 20)", "default": 38, "min": 1, "step": 0.5}], "outputs": [{"label": "Rounds per 1 lb Powder", "formula": "7000 / Math.max(1, grains)", "format": "int", "suffix": " rds"}, {"label": "Your Cost per Round", "formula": "(powder / (7000 / Math.max(1, grains))) + (bullet100 / 100) + (primer1000 / 1000) + ((brass100 / 100) / Math.max(1, uses))", "format": "usd3"}, {"label": "Your Cost / 20-rd Box", "formula": "((powder / (7000 / Math.max(1, grains))) + (bullet100 / 100) + (primer1000 / 1000) + ((brass100 / 100) / Math.max(1, uses))) * 20", "format": "usd2"}, {"label": "Savings per 1,000 rds", "formula": "((factory20 / 20) - ((powder / (7000 / Math.max(1, grains))) + (bullet100 / 100) + (primer1000 / 1000) + ((brass100 / 100) / Math.max(1, uses)))) * 1000", "format": "usd"}]}, "pdf_title": "AMMO RELOADING & CHRONOGRAPH DATA SHEET (SAMPLE)", "pdf_subtitle": "Load Development, Charge Weight, COAL & Velocity Record", "pdf_sign_label": "Range Date / Temp & Wind", "pdf_notes_label": "PRESSURE SIGNS / BRASS FIRING COUNT / BENCH & RANGE NOTES:", "pdf_cta_headline": "TIRED OF WIND BLOWING AWAY LOOSE RANGE CARDS & LOAD RECIPES?", "pdf_col_widths": [36, 30, 46, 42, 38], "pdf_fields": [{"id": "company", "label": "Shooter / Bench Name", "placeholder": "Range Bench #1"}, {"id": "asset_id", "label": "Caliber & Rifle / Barrel", "placeholder": "6.5 Creedmoor / 24 in 1:8"}, {"id": "extra", "label": "Powder & Primer Lot #", "placeholder": "H4350 / CCI BR-2"}], "pdf_columns": ["Load #", "Powder (gr)", "Bullet / COAL", "Avg FPS / SD", "Group (MOA)"], "pdf_rows": [["Load 1", "", "", "", ""], ["Load 2", "", "", "", ""], ["Load 3", "", "", "", ""], ["Load 4", "", "", "", ""], ["Load 5", "", "", "", ""], ["Load 6", "", "", "", ""], ["Load 7", "", "", "", ""], ["Pressure Check", "Bolt Lift:", "Ejector:", "Primer:", "Safe [  ]"]], "pinterest_hook": "FREE PRINTABLE: Ammo Reloading Data Sheet PDF + Cost-Per-Round Calculator", "pinterest_tags": "#reloading #handloading #ballistics #longrangeshooting #printablesheet"};
     const GO_URL = "https://checkandcalc.com/go/" + BOOK_CONFIG.asin + "/";
 
-    
-      function runCalc() {
-        const powderLb = Math.max(0, parseFloat(document.getElementById('r_powder_cost').value) || 48);
-        const grains = Math.max(0.1, parseFloat(document.getElementById('r_grains').value) || 42.5);
-        const bullet100 = Math.max(0, parseFloat(document.getElementById('r_bullet_100').value) || 44);
-        const primer1000 = Math.max(0, parseFloat(document.getElementById('r_primer_1000').value) || 85);
-        const brass100 = Math.max(0, parseFloat(document.getElementById('r_brass_100').value) || 90);
-        const brassUses = Math.max(1, parseInt(document.getElementById('r_brass_uses').value) || 6);
-        const factory20 = Math.max(0, parseFloat(document.getElementById('r_factory_20').value) || 38);
+    function fmtVal(val, fmt, suffix) {
+      const s = suffix || "";
+      if (fmt === "yesno") return val ? "YES (Required)" : "No";
+      const n = Number(val);
+      if (!isFinite(n)) return "—";
+      if (fmt === "usd") return "$" + Math.round(n).toLocaleString() + s;
+      if (fmt === "usd2") return "$" + n.toFixed(2) + s;
+      if (fmt === "usd3") return "$" + n.toFixed(3) + s;
+      if (fmt === "dec1") return n.toFixed(1) + s;
+      if (fmt === "dec2") return n.toFixed(2) + s;
+      if (fmt === "pct") return Math.round(n) + "%" + s;
+      return Math.round(n).toLocaleString() + s;
+    }
 
-        const roundsPerLb = 7000 / grains;
-        const costPowder = powderLb / roundsPerLb;
-        const costBullet = bullet100 / 100;
-        const costPrimer = primer1000 / 1000;
-        const costBrass = (brass100 / 100) / brassUses;
-        const cpr = costPowder + costBullet + costPrimer + costBrass;
-        const box20 = cpr * 20;
-        const savings1000 = ((factory20 / 20) - cpr) * 1000;
+    function runCalc() {
+      const cfg = BOOK_CONFIG.calculator;
+      const keys = [];
+      const vals = [];
+      cfg.inputs.forEach((inp) => {
+        const el = document.getElementById("c_" + inp.id);
+        let v = parseFloat(el ? el.value : inp.default);
+        if (isNaN(v)) v = Number(inp.default) || 0;
+        if (inp.min !== undefined && v < inp.min) v = inp.min;
+        keys.push(inp.id);
+        vals.push(v);
+      });
 
-        document.getElementById('calcOutput').innerHTML = `
-          <div class="stat-grid">
-            <div class="stat"><span>Rounds per 1 lb Powder</span><strong>${Math.floor(roundsPerLb)} rds</strong></div>
-            <div class="stat"><span>Your Cost per Round</span><strong>$${cpr.toFixed(3)}</strong></div>
-            <div class="stat"><span>Your Cost per 20-rd Box</span><strong>$${box20.toFixed(2)}</strong></div>
-            <div class="stat"><span>Savings per 1,000 Rounds</span><strong>$${savings1000.toFixed(0)}</strong></div>
-          </div>
-          <p class="calc-note">Formula uses exact <strong>7,000 grains per pound</strong>. Always cross-verify charge weights against published manuals and track brass firing counts in your bench logbook.</p>
-        `;
-      }
-      window.addEventListener('DOMContentLoaded', runCalc);
-    
+      let html = '<div class="stat-grid">';
+      cfg.outputs.forEach((out) => {
+        let res = 0;
+        try {
+          const fn = new Function(...keys, "return (" + out.formula + ");");
+          res = fn(...vals);
+        } catch (e) { res = 0; }
+        const cls = out.danger ? "stat danger" : "stat";
+        html += `<div class="${cls}"><span>${out.label}</span><strong>${fmtVal(res, out.format, out.suffix)}</strong></div>`;
+      });
+      html += "</div>";
+      if (cfg.note) html += `<p class="calc-note">${cfg.note}</p>`;
+      document.getElementById("calcOutput").innerHTML = html;
+    }
+    window.addEventListener("DOMContentLoaded", runCalc);
+
+    function openModal() { const m = document.getElementById("pdfModal"); if (m) m.classList.add("open"); }
+    function closeModal() { const m = document.getElementById("pdfModal"); if (m) m.classList.remove("open"); }
 
     function downloadCustomPDF() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "letter" });
-
       const qrDiv = document.getElementById("qrHidden");
       qrDiv.innerHTML = "";
       new QRCode(qrDiv, { text: GO_URL, width: 128, height: 128, correctLevel: QRCode.CorrectLevel.M });
@@ -199,47 +197,38 @@
       setTimeout(() => {
         const canvas = qrDiv.querySelector("canvas");
         const qrDataUrl = canvas ? canvas.toDataURL("image/png") : null;
-
         const val1 = (document.getElementById("pdf_company").value || "").trim();
         const val2 = (document.getElementById("pdf_asset_id").value || "").trim();
         const val3 = (document.getElementById("pdf_extra").value || "").trim();
 
-        // 1. Header Bar
         doc.setFillColor(15, 23, 42);
         doc.rect(12, 12, 192, 18, "F");
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        const hTitle = doc.splitTextToSize(BOOK_CONFIG.pdf_title, 184)[0] || "";
-        doc.text(hTitle, 16, 19.5);
+        doc.setFontSize(10.5);
+        doc.text(doc.splitTextToSize(BOOK_CONFIG.pdf_title, 184)[0] || "", 16, 19.5);
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.2);
-        const hSub = doc.splitTextToSize(BOOK_CONFIG.pdf_subtitle, 184)[0] || "";
-        doc.text(hSub, 16, 26);
+        doc.setFontSize(8);
+        doc.text(doc.splitTextToSize(BOOK_CONFIG.pdf_subtitle, 184)[0] || "", 16, 26);
 
-        // 2. Metadata 2x2 Stacked Boxes (zero overlap guaranteed)
         function drawMetaBox(bx, by, bw, bh, label, value) {
           doc.setDrawColor(180, 180, 180);
           doc.rect(bx, by, bw, bh);
           doc.setFont("helvetica", "bold");
           doc.setFontSize(7);
           doc.setTextColor(100, 116, 139);
-          const safeLbl = doc.splitTextToSize(String(label).toUpperCase(), bw - 6)[0] || "";
-          doc.text(safeLbl, bx + 3, by + 4.8);
+          doc.text(doc.splitTextToSize(String(label).toUpperCase(), bw - 6)[0] || "", bx + 3, by + 4.8);
           doc.setFont("helvetica", "normal");
           doc.setFontSize(9.2);
           doc.setTextColor(15, 23, 42);
-          const safeVal = doc.splitTextToSize(value || "____________________________", bw - 6)[0] || "";
-          doc.text(safeVal, bx + 3, by + 10.8);
+          doc.text(doc.splitTextToSize(value || "____________________________", bw - 6)[0] || "", bx + 3, by + 10.8);
         }
 
-        const signLabel = BOOK_CONFIG.pdf_sign_label || "Date / Operator Signature";
         drawMetaBox(12, 34, 96, 14, BOOK_CONFIG.pdf_fields[0].label, val1);
         drawMetaBox(108, 34, 96, 14, BOOK_CONFIG.pdf_fields[2].label, val3);
         drawMetaBox(12, 48, 96, 14, BOOK_CONFIG.pdf_fields[1].label, val2);
-        drawMetaBox(108, 48, 96, 14, signLabel, "____ / ____ / 20____   ____________________");
+        drawMetaBox(108, 48, 96, 14, BOOK_CONFIG.pdf_sign_label || "Date / Signature", "____ / ____ / 20____   ____________________");
 
-        // 3. Table Header (custom column widths + 2-line wrap)
         const colWidths = BOOK_CONFIG.pdf_col_widths || [42, 62, 24, 24, 40];
         let y = 66;
         const hdrH = 11;
@@ -255,16 +244,11 @@
         BOOK_CONFIG.pdf_columns.forEach((col, i) => {
           if (i > 0) doc.line(x, y, x, y + hdrH);
           const hLines = doc.splitTextToSize(String(col), colWidths[i] - 4).slice(0, 2);
-          if (hLines.length === 1) {
-            doc.text(hLines[0], x + 2, y + 6.8);
-          } else if (hLines.length === 2) {
-            doc.text(hLines[0], x + 2, y + 4.6);
-            doc.text(hLines[1], x + 2, y + 8.6);
-          }
+          if (hLines.length === 1) doc.text(hLines[0], x + 2, y + 6.8);
+          else if (hLines.length === 2) { doc.text(hLines[0], x + 2, y + 4.6); doc.text(hLines[1], x + 2, y + 8.6); }
           x += colWidths[i];
         });
 
-        // 4. Table Rows (vector checkboxes + clean 2-line wrapping)
         y += hdrH;
         const rows = BOOK_CONFIG.pdf_rows.slice(0, 10);
         const rowH = Math.min(15.5, Math.floor(124 / Math.max(1, rows.length)));
@@ -290,60 +274,45 @@
               doc.setDrawColor(180, 180, 180);
             } else {
               const lines = doc.splitTextToSize(cellStr, colWidths[i] - 4).slice(0, 2);
-              if (lines.length === 1) {
-                doc.text(lines[0], rx + 2, y + rowH / 2 + 1.4);
-              } else if (lines.length === 2) {
-                doc.text(lines[0], rx + 2, y + rowH / 2 - 1);
-                doc.text(lines[1], rx + 2, y + rowH / 2 + 3.2);
-              }
+              if (lines.length === 1) doc.text(lines[0], rx + 2, y + rowH / 2 + 1.4);
+              else if (lines.length === 2) { doc.text(lines[0], rx + 2, y + rowH / 2 - 1); doc.text(lines[1], rx + 2, y + rowH / 2 + 3.2); }
             }
             rx += colWidths[i];
           });
           y += rowH;
         });
 
-        // 5. Extra Notes Box (niche-specific heading)
         const ny = 207;
         doc.setFont("helvetica", "bold");
         doc.setFontSize(8.2);
         doc.setTextColor(15, 23, 42);
-        doc.text(BOOK_CONFIG.pdf_notes_label || "NOTES / OBSERVATIONS:", 12, ny);
+        doc.text(BOOK_CONFIG.pdf_notes_label || "NOTES / CORRECTIVE ACTIONS:", 12, ny);
         doc.setDrawColor(180, 180, 180);
         doc.rect(12, ny + 2.5, 192, 24.5);
 
-        // 6. Footer + QR Trojan Horse
         const fy = 240;
         doc.setDrawColor(15, 23, 42);
         doc.setLineWidth(0.5);
         doc.line(12, fy, 204, fy);
-
-        if (qrDataUrl) {
-          doc.addImage(qrDataUrl, "PNG", 180, fy + 2, 24, 24);
-        }
+        if (qrDataUrl) doc.addImage(qrDataUrl, "PNG", 180, fy + 2, 24, 24);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(8.8);
         doc.setTextColor(15, 23, 42);
-        const ctaHead = doc.splitTextToSize(BOOK_CONFIG.pdf_cta_headline || "UPGRADE TO THE BOUND 120-PAGE LOGBOOK ON AMAZON", 162)[0] || "";
-        doc.text(ctaHead, 12, fy + 6.5);
-
+        doc.text(doc.splitTextToSize(BOOK_CONFIG.pdf_cta_headline || "UPGRADE TO THE BOUND LOGBOOK ON AMAZON", 162)[0] || "", 12, fy + 6.5);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(8.2);
         doc.setTextColor(55, 65, 81);
-        const bookLines = doc.splitTextToSize("Get the bound, 120-page " + BOOK_CONFIG.book_title + " on Amazon.", 162).slice(0, 2);
-        bookLines.forEach((line, idx) => {
+        doc.splitTextToSize("Get the bound " + BOOK_CONFIG.book_title + " on Amazon.", 162).slice(0, 2).forEach((line, idx) => {
           doc.text(line, 12, fy + 11.5 + idx * 4);
         });
         doc.text("Scan the QR code or visit: " + GO_URL, 12, fy + 20.5);
-
         doc.setFontSize(7.2);
         doc.setTextColor(100, 116, 139);
         doc.text("Generated free at checkandcalc.com  |  " + BOOK_CONFIG.imprint, 12, fy + 25);
 
-        if (typeof gtag === "function") {
-          gtag("event", "kdp_pdf_download", { book_asin: BOOK_CONFIG.asin, slug: BOOK_CONFIG.slug });
-        }
-
+        if (typeof gtag === "function") gtag("event", "kdp_pdf_download", { book_asin: BOOK_CONFIG.asin, slug: BOOK_CONFIG.slug });
         doc.save(BOOK_CONFIG.slug + "-free-sheet.pdf");
+        setTimeout(openModal, 450);
       }, 120);
     }
   </script>
