@@ -1,17 +1,31 @@
 [
   {
-    "asin": "B0HNJYD8CN",
+    "asin": "B0HNDXDNF5",
     "slug": "forklift-osha-compliance-calculator",
     "short_name": "Forklift OSHA Log & Risk Calculator",
-    "book_title": "Forklift Daily Pre-Shift Inspection Log Book",
+    "book_title": "Forklift Daily Pre-Shift Log (OSHA 1910.178 Compliant)",
     "imprint": "Industrial Safety Press",
-    "amazon_url": "https://www.amazon.com/dp/B0HNJYD8CN",
-    "category_badge": "OSHA 29 CFR 1910.178 Compliance",
-    "calc_type": "forklift",
-    "meta_desc": "Free OSHA Forklift Inspection Calculator & Printable Daily Pre-Shift Checklist PDF. Calculate required inspections, logbooks, and citation exposure.",
+    "amazon_url": "https://www.amazon.com/dp/B0HNDXDNF5",
+    "category_badge": "OSHA 29 CFR 1910.178",
+    "meta_desc": "Free OSHA Forklift Inspection Calculator & Printable Daily Pre-Shift Checklist PDF. Estimate annual inspections, logbooks, and OSHA citation exposure.",
     "pain_headline": "Why Loose Paper Sheets Fail OSHA 29 CFR 1910.178 Audits",
-    "pain_text": "Loose inspection sheets get oil-stained, lost on the warehouse floor, or challenged during an accident audit because pages can be backdated. A bound, tamper-evident 120-shift logbook attached to each lift gives inspectors immediate, verifiable proof of daily compliance.",
-    "pdf_title": "FORKLIFT DAILY PRE-SHIFT INSPECTION LOG (SAMPLE SHEET)",
+    "pain_text": "Loose inspection sheets get oil-stained, lost on the warehouse floor, or challenged during an accident audit. A bound 120-page logbook (2 shifts per page) attached to each lift gives inspectors immediate, verifiable proof of daily compliance.",
+    "calculator": {
+      "button_text": "Calculate OSHA Compliance & Risk",
+      "note": "Under OSHA 29 CFR 1910.178(q)(7), every powered industrial truck must be inspected before each shift.",
+      "inputs": [
+        {"id": "trucks", "label": "Forklifts in Fleet", "default": 4, "min": 1},
+        {"id": "shifts", "label": "Shifts per Day", "default": 2, "min": 1},
+        {"id": "days", "label": "Operating Days / Year", "default": 260, "min": 1},
+        {"id": "fine", "label": "OSHA Serious Fine ($)", "default": 16131, "min": 1000}
+      ],
+      "outputs": [
+        {"label": "Mandatory Inspections / Yr", "formula": "trucks * shifts * days", "format": "int"},
+        {"label": "Logbooks Needed (240 Shifts/Bk)", "formula": "Math.ceil((trucks * shifts * days) / 240)", "format": "int", "suffix": " books"},
+        {"label": "Max OSHA Citation Exposure", "formula": "trucks * fine", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "FORKLIFT DAILY PRE-SHIFT INSPECTION LOG (SAMPLE)",
     "pdf_subtitle": "OSHA 29 CFR 1910.178(q)(7) Compliant Single-Shift Record",
     "pdf_sign_label": "Date / Operator Signature",
     "pdf_notes_label": "DEFECTS / CORRECTIVE ACTIONS / SUPERVISOR NOTES:",
@@ -19,17 +33,17 @@
     "pdf_col_widths": [38, 66, 18, 18, 52],
     "pdf_fields": [
       {"id": "company", "label": "Company / Warehouse Name", "placeholder": "Acme Logistics LLC"},
-      {"id": "asset_id", "label": "Forklift Unit ID / Serial #", "placeholder": "FLT-04 (Toyota 8FGCU25)"},
+      {"id": "asset_id", "label": "Forklift Unit ID / Serial #", "placeholder": "FLT-04"},
       {"id": "extra", "label": "Fuel Type (Electric / LPG / Diesel)", "placeholder": "Propane (LPG)"}
     ],
     "pdf_columns": ["Inspection Item", "Visual / Operational Check", "PASS", "FAIL", "Notes / Action"],
     "pdf_rows": [
       ["Tires & Wheels", "Condition, wear, lug nuts, air pressure", "[  ]", "[  ]", ""],
       ["Forks & Mast", "Cracks, bends, locking pins, chains", "[  ]", "[  ]", ""],
-      ["Hydraulic System", "Leaks, hoses, lift/tilt/sideshift smooth", "[  ]", "[  ]", ""],
-      ["Brakes & Steering", "Service brake, parking brake, steering play", "[  ]", "[  ]", ""],
+      ["Hydraulic System", "Leaks, hoses, lift/tilt smooth", "[  ]", "[  ]", ""],
+      ["Brakes & Steering", "Service brake, parking brake, play", "[  ]", "[  ]", ""],
       ["Safety Devices", "Horn, backup alarm, strobe, seatbelt", "[  ]", "[  ]", ""],
-      ["Fluid / Battery", "Oil, coolant, LPG tank / battery charge", "[  ]", "[  ]", ""],
+      ["Fluid / Battery", "Oil, coolant, LPG tank / charge", "[  ]", "[  ]", ""],
       ["Overhead Guard", "Structural integrity, load backrest", "[  ]", "[  ]", ""],
       ["Data Plate", "Legible capacity & attachment plate", "[  ]", "[  ]", ""]
     ],
@@ -43,11 +57,26 @@
     "book_title": "Commercial Holiday Lighting Installation & Maintenance Log Book",
     "imprint": "Industrial Safety Press",
     "amazon_url": "https://www.amazon.com/dp/B0HPCV74ZX",
-    "category_badge": "Commercial Electrical & Lighting Pros",
-    "calc_type": "lighting",
+    "category_badge": "Commercial Lighting Pros",
     "meta_desc": "Free Commercial Holiday Lighting Wattage, Amp-Load & Circuit Calculator + Printable Installation Log PDF. Prevent tripped breakers under the 80% NEC rule.",
     "pain_headline": "Stop Tripping Client Breakers & Losing Liability Paperwork",
-    "pain_text": "One overloaded 15A circuit in wet winter weather triggers callbacks, blown GFCIs, and property liability disputes. Keep every commercial roofline footage, amp draw, timer schedule, and takedown sign-off locked inside one weather-ready bound installation logbook.",
+    "pain_text": "One overloaded 15A circuit in wet winter weather triggers costly callbacks and liability disputes. Keep every roofline footage, amp draw, timer schedule, and takedown sign-off locked in one bound job logbook.",
+    "calculator": {
+      "button_text": "Calculate Amp Load & Revenue",
+      "note": "NEC 80% continuous-load rule caps a standard 15A circuit at 12 Amps (1,440W).",
+      "inputs": [
+        {"id": "feet", "label": "Total Linear Footage (ft)", "default": 350, "min": 10},
+        {"id": "spacing", "label": "Bulb Spacing (in)", "type": "select", "default": 12, "options": [{"label": "6 in (Dense)", "value": 6}, {"label": "12 in (Standard C9)", "value": 12}, {"label": "15 in (Wide)", "value": 15}, {"label": "18 in (Perimeter)", "value": 18}]},
+        {"id": "watts", "label": "Watts per Bulb (LED 0.8W / Incand 7W)", "default": 0.8, "min": 0.1, "step": 0.1},
+        {"id": "rate", "label": "Install Rate ($ / Linear ft)", "default": 7.5, "min": 1, "step": 0.5}
+      ],
+      "outputs": [
+        {"label": "Total Bulbs Needed", "formula": "Math.ceil((feet * 12) / Math.max(1, spacing))", "format": "int"},
+        {"label": "Total Load (120V)", "formula": "(Math.ceil((feet * 12) / Math.max(1, spacing)) * watts) / 120", "format": "dec2", "suffix": " A"},
+        {"label": "15A Circuits Required (80% Rule)", "formula": "Math.max(1, Math.ceil(((Math.ceil((feet * 12) / Math.max(1, spacing)) * watts) / 120) / 12))", "format": "int"},
+        {"label": "Est. Gross Job Revenue", "formula": "feet * rate", "format": "usd"}
+      ]
+    },
     "pdf_title": "COMMERCIAL HOLIDAY LIGHTING INSTALL & LOAD LOG (SAMPLE)",
     "pdf_subtitle": "Electrical Load, GFCI Verification & Property Sign-Off Sheet",
     "pdf_sign_label": "Install Date / Lead Tech Sign",
@@ -57,7 +86,7 @@
     "pdf_fields": [
       {"id": "company", "label": "Installation Company Name", "placeholder": "NorthStar Commercial Lighting"},
       {"id": "asset_id", "label": "Client / Property Address", "placeholder": "Oakridge Plaza - Bldg B"},
-      {"id": "extra", "label": "Season / Panel Location", "placeholder": "Winter 2026 / Exterior Panel #2"}
+      {"id": "extra", "label": "Season / Panel Location", "placeholder": "Winter 2026 / Panel #2"}
     ],
     "pdf_columns": ["Zone / Roofline", "Footage (ft)", "Bulb Type", "Circuit / Amps", "GFCI OK"],
     "pdf_rows": [
@@ -68,7 +97,7 @@
       ["Walkway / Perimeter", "", "C7 LED", "", "[  ]"],
       ["Timer / Photocell", "ON:       OFF:", "Tested", "Load < 80% NEC", "[  ]"],
       ["Mid-Season Service", "Date:", "Issue:", "Resolved:", "[  ]"],
-      ["Post-Season Takedown", "Date:", "Storage Bins:", "Client Sign:", "[  ]"]
+      ["Post-Season Takedown", "Date:", "Bins:", "Client Sign:", "[  ]"]
     ],
     "pinterest_hook": "FREE PRINTABLE: Commercial Holiday Lighting Amp-Load Calculator & Install Log PDF",
     "pinterest_tags": "#christmaslights #holidaylighting #commercialcontractor #electricalload #printablelog"
@@ -80,11 +109,29 @@
     "book_title": "Ammo Reloading & Ballistics Log Book",
     "imprint": "Tactical Precision Press",
     "amazon_url": "https://www.amazon.com/dp/B0HNHJBMQC",
-    "category_badge": "Handloading & Precision Ballistics",
-    "calc_type": "reloading",
+    "category_badge": "Handloading & Ballistics",
     "meta_desc": "Free Ammo Reloading Cost-Per-Round & Powder Yield Calculator (7,000 grains/lb) + Printable Load Development & Chronograph Data Sheet PDF.",
     "pain_headline": "Never Trust Your Memory at the Reloading Bench or the Range",
-    "pain_text": "Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates serious pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in a permanent, bench-tough Ammo Reloading & Ballistics Log Book.",
+    "pain_text": "Mixing up a powder charge, primer lot, or COAL measurement ruins accuracy and creates pressure hazards. Record every recipe, chronograph SD/ES reading, and brass firing count in one bench-tough bound logbook.",
+    "calculator": {
+      "button_text": "Calculate Cost Per Round & Savings",
+      "note": "Uses exact 7,000 grains per pound. Always verify charges against published reloading manuals.",
+      "inputs": [
+        {"id": "powder", "label": "Powder Cost ($ / 1 lb)", "default": 48, "min": 1, "step": 0.5},
+        {"id": "grains", "label": "Charge Weight (Grains)", "default": 42.5, "min": 1, "step": 0.1},
+        {"id": "bullet100", "label": "Bullets ($ / 100)", "default": 44, "min": 1, "step": 0.5},
+        {"id": "primer1000", "label": "Primers ($ / 1,000)", "default": 85, "min": 1},
+        {"id": "brass100", "label": "Brass ($ / 100)", "default": 90, "min": 0},
+        {"id": "uses", "label": "Reload Cycles / Brass", "default": 6, "min": 1},
+        {"id": "factory20", "label": "Factory Match Box ($ / 20)", "default": 38, "min": 1, "step": 0.5}
+      ],
+      "outputs": [
+        {"label": "Rounds per 1 lb Powder", "formula": "7000 / Math.max(1, grains)", "format": "int", "suffix": " rds"},
+        {"label": "Your Cost per Round", "formula": "(powder / (7000 / Math.max(1, grains))) + (bullet100 / 100) + (primer1000 / 1000) + ((brass100 / 100) / Math.max(1, uses))", "format": "usd3"},
+        {"label": "Your Cost / 20-rd Box", "formula": "((powder / (7000 / Math.max(1, grains))) + (bullet100 / 100) + (primer1000 / 1000) + ((brass100 / 100) / Math.max(1, uses))) * 20", "format": "usd2"},
+        {"label": "Savings per 1,000 rds", "formula": "((factory20 / 20) - ((powder / (7000 / Math.max(1, grains))) + (bullet100 / 100) + (primer1000 / 1000) + ((brass100 / 100) / Math.max(1, uses)))) * 1000", "format": "usd"}
+      ]
+    },
     "pdf_title": "AMMO RELOADING & CHRONOGRAPH DATA SHEET (SAMPLE)",
     "pdf_subtitle": "Load Development, Charge Weight, COAL & Velocity Record",
     "pdf_sign_label": "Range Date / Temp & Wind",
@@ -93,7 +140,7 @@
     "pdf_col_widths": [36, 30, 46, 42, 38],
     "pdf_fields": [
       {"id": "company", "label": "Shooter / Bench Name", "placeholder": "Range Bench #1"},
-      {"id": "asset_id", "label": "Caliber & Rifle / Barrel", "placeholder": "6.5 Creedmoor / 24 in 1:8 Twist"},
+      {"id": "asset_id", "label": "Caliber & Rifle / Barrel", "placeholder": "6.5 Creedmoor / 24 in 1:8"},
       {"id": "extra", "label": "Powder & Primer Lot #", "placeholder": "H4350 / CCI BR-2"}
     ],
     "pdf_columns": ["Load #", "Powder (gr)", "Bullet / COAL", "Avg FPS / SD", "Group (MOA)"],
@@ -105,9 +152,725 @@
       ["Load 5", "", "", "", ""],
       ["Load 6", "", "", "", ""],
       ["Load 7", "", "", "", ""],
-      ["Pressure Check", "Bolt Lift:", "Ejector Mark:", "Primer Flat:", "Safe  [  ]"]
+      ["Pressure Check", "Bolt Lift:", "Ejector:", "Primer:", "Safe [  ]"]
     ],
     "pinterest_hook": "FREE PRINTABLE: Ammo Reloading Data Sheet PDF + Cost-Per-Round Calculator",
     "pinterest_tags": "#reloading #handloading #ballistics #longrangeshooting #printablesheet"
+  },
+  {
+    "asin": "B0HNDYTRSC",
+    "slug": "standby-generator-fuel-maintenance-calculator",
+    "short_name": "Standby Generator Fuel Burn & Service Calculator",
+    "book_title": "Standby Generator Maintenance Log (110 Pages)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HNDYTRSC",
+    "category_badge": "NFPA 110 & Emergency Power",
+    "meta_desc": "Free Standby Generator Fuel Consumption Calculator & Printable Emergency Generator Maintenance Log PDF for commercial and home backup power.",
+    "pain_headline": "Protect Your Warranty & Pass NFPA 110 Backup Power Audits",
+    "pain_text": "Generator manufacturers void warranty claims without documented oil changes, load-bank tests, and weekly exercise logs. Keep every runtime hour, battery voltage, and transfer-switch check in one dedicated 110-page bound logbook.",
+    "calculator": {
+      "button_text": "Calculate Fuel Burn & Runtime Cost",
+      "note": "Diesel estimate uses standard ~0.07 gal/hr per kW at active load. Log every exercise run and filter change.",
+      "inputs": [
+        {"id": "kw", "label": "Generator Rated Output (kW)", "default": 100, "min": 5},
+        {"id": "load", "label": "Average Load (%)", "default": 75, "min": 10},
+        {"id": "hrs", "label": "Exercise + Outage Hours / Yr", "default": 80, "min": 1},
+        {"id": "fuel", "label": "Fuel Price ($ / Gallon)", "default": 4.2, "min": 1, "step": 0.1}
+      ],
+      "outputs": [
+        {"label": "Est. Fuel Burn Rate", "formula": "kw * (load / 100) * 0.07", "format": "dec2", "suffix": " gal/hr"},
+        {"label": "Annual Fuel Required", "formula": "kw * (load / 100) * 0.07 * hrs", "format": "int", "suffix": " gal"},
+        {"label": "Est. Annual Fuel Cost", "formula": "kw * (load / 100) * 0.07 * hrs * fuel", "format": "usd"}
+      ]
+    },
+    "pdf_title": "STANDBY GENERATOR MAINTENANCE & EXERCISE LOG (SAMPLE)",
+    "pdf_subtitle": "Commercial & Home Emergency Power Service Record (NFPA 110 Style)",
+    "pdf_sign_label": "Date / Technician Signature",
+    "pdf_notes_label": "LOAD BANK TEST / OIL & FILTER CHANGES / FAULT CODES:",
+    "pdf_cta_headline": "NEED A PERMANENT 110-PAGE SERVICE RECORD NEXT TO YOUR GENERATOR?",
+    "pdf_col_widths": [44, 58, 22, 22, 46],
+    "pdf_fields": [
+      {"id": "company", "label": "Facility / Property Name", "placeholder": "Northside Medical Center"},
+      {"id": "asset_id", "label": "Generator Make / Model / kW", "placeholder": "Generac Protector 100kW"},
+      {"id": "extra", "label": "Fuel Type / Serial #", "placeholder": "Diesel / SN-448219"}
+    ],
+    "pdf_columns": ["System Check", "Inspection Specification", "PASS", "FAIL", "Reading / Notes"],
+    "pdf_rows": [
+      ["Engine Oil & Filter", "Level, viscosity, leaks, service hrs", "[  ]", "[  ]", ""],
+      ["Coolant & Hoses", "Block heater temp, radiator, belts", "[  ]", "[  ]", ""],
+      ["Starting Battery", "Voltage (VDC), terminals, charger", "[  ]", "[  ]", ""],
+      ["Fuel System", "Tank % level, water separator, lines", "[  ]", "[  ]", ""],
+      ["Air Intake / Exhaust", "Air filter, muffler, rain cap", "[  ]", "[  ]", ""],
+      ["Transfer Switch (ATS)", "Auto start, transfer delay, voltage", "[  ]", "[  ]", ""],
+      ["Output & Frequency", "Volts / Hz under load, hour meter", "[  ]", "[  ]", ""],
+      ["Enclosure & Area", "Clearances, pests, louvers, alarms", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Standby Generator Maintenance Checklist PDF + Fuel Burn Calculator",
+    "pinterest_tags": "#standbygenerator #facilitymaintenance #NFPA110 #backuppower #printablechecklist"
+  },
+  {
+    "asin": "B0HRCJ9FZ4",
+    "slug": "snow-plow-salt-liability-calculator",
+    "short_name": "Commercial Snow Plow Salt & Liability Calculator",
+    "book_title": "Commercial Snow Plow and De-Icing Liability Log Book",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HRCJ9FZ4",
+    "category_badge": "Slip-and-Fall Defense Compliance",
+    "meta_desc": "Free Commercial De-Icing Salt Application Calculator & Printable Snow Plow Liability Log PDF. Defend against slip-and-fall lawsuits with audit-ready records.",
+    "pain_headline": "One Slip-and-Fall Lawsuit Costs $35,000+ Without Timestamped Logs",
+    "pain_text": "Plaintiff attorneys attack missing or loose winter service sheets. Protect your snow removal contract with a bound, court-defensible Commercial Snow Plow & De-Icing Liability Log Book documenting temperatures, salt pounds, and clear times.",
+    "calculator": {
+      "button_text": "Calculate Salt Usage & Liability Exposure",
+      "note": "Commercial rock salt rate ranges from 1.5 lbs (light frost) to 4.0 lbs (heavy ice) per 1,000 sq ft.",
+      "inputs": [
+        {"id": "sqft", "label": "Parking Lot & Walk Area (sq ft)", "default": 40000, "min": 500, "step": 500},
+        {"id": "rate", "label": "Storm Severity (lbs / 1,000 sq ft)", "type": "select", "default": 2.5, "options": [{"label": "Light Frost (1.5 lbs)", "value": 1.5}, {"label": "Standard Snow (2.5 lbs)", "value": 2.5}, {"label": "Heavy Ice / Freezing Rain (4.0 lbs)", "value": 4.0}]},
+        {"id": "storms", "label": "Est. Winter Events / Season", "default": 18, "min": 1},
+        {"id": "bagcost", "label": "Cost per 50 lb Bag ($)", "default": 11, "min": 1, "step": 0.5}
+      ],
+      "outputs": [
+        {"label": "Salt Needed per Event", "formula": "(sqft / 1000) * rate", "format": "int", "suffix": " lbs"},
+        {"label": "50 lb Bags per Event", "formula": "Math.ceil(((sqft / 1000) * rate) / 50)", "format": "int", "suffix": " bags"},
+        {"label": "Season De-Icing Material Cost", "formula": "Math.ceil(((sqft / 1000) * rate) / 50) * storms * bagcost", "format": "usd"},
+        {"label": "Avg Slip-and-Fall Claim Risk", "formula": "35000", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "COMMERCIAL SNOW PLOW & DE-ICING LIABILITY LOG (SAMPLE)",
+    "pdf_subtitle": "Winter Parking Lot Maintenance, Salting & Slip-and-Fall Defense Record",
+    "pdf_sign_label": "Storm Date / Operator Sign",
+    "pdf_notes_label": "HAZARDS / OBSTRUCTED VEHICLES / REFREEZE WARNINGS / PHOTOS TAKEN:",
+    "pdf_cta_headline": "STOP RISKING $35,000+ SLIP-AND-FALL CLAIMS ON LOOSE CAB SHEETS",
+    "pdf_col_widths": [34, 48, 34, 38, 38],
+    "pdf_fields": [
+      {"id": "company", "label": "Snow Contractor Company", "placeholder": "Apex Winter Services LLC"},
+      {"id": "asset_id", "label": "Commercial Property / Lot", "placeholder": "Westgate Retail Plaza"},
+      {"id": "extra", "label": "Truck / Spreader Unit #", "placeholder": "Truck #7 / V-Box"}
+    ],
+    "pdf_columns": ["Time In/Out", "Zone (Lot / Walkways)", "Air / Pav Temp", "Material & Lbs", "Surface Clear"],
+    "pdf_rows": [
+      ["", "Main Parking Lot", "", "", "[  ]"],
+      ["", "Entry Aprons & Drive", "", "", "[  ]"],
+      ["", "Front Sidewalks", "", "", "[  ]"],
+      ["", "ADA Ramps & Stairs", "", "", "[  ]"],
+      ["", "Loading Dock / Rear", "", "", "[  ]"],
+      ["", "Emergency Exits", "", "", "[  ]"],
+      ["", "Pre-Treat / Brine", "", "", "[  ]"],
+      ["", "Post-Storm Re-Check", "", "", "[  ]"]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Commercial Snow Plow & De-Icing Liability Log PDF + Salt Calculator",
+    "pinterest_tags": "#snowremoval #snowplow #deicing #propertymanagement #liabilitylog"
+  },
+  {
+    "asin": "B0HQ4G7HFX",
+    "slug": "charity-auction-501c3-tax-calculator",
+    "short_name": "501(c)(3) Charity Gala & Quid Pro Quo Calculator",
+    "book_title": "501(c)(3) Charity Gala & Silent Auction Audit Ledger",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HQ4G7HFX",
+    "category_badge": "IRS 501(c)(3) Nonprofit Audit",
+    "meta_desc": "Free 501(c)(3) Silent Auction Tax-Deductible & Quid Pro Quo Calculator + Printable Nonprofit Gala Audit Ledger PDF for treasurers.",
+    "pain_headline": "Avoid IRS Quid Pro Quo Penalties at Your Next Charity Gala",
+    "pain_text": "IRS rules require strict Fair Market Value (FMV) disclosures whenever a donor pays over $75 for an auction item or gala ticket. Keep every in-kind donation, bid, and deductible portion audit-ready in one bound treasurer ledger.",
+    "calculator": {
+      "button_text": "Calculate Deductible Amount & IRS Rule",
+      "note": "IRS requires written Quid Pro Quo disclosure for any payment over $75 partly for goods/services.",
+      "inputs": [
+        {"id": "bid", "label": "Winning Bid / Ticket Price ($)", "default": 450, "min": 1},
+        {"id": "fmv", "label": "Fair Market Value / FMV ($)", "default": 200, "min": 0},
+        {"id": "lots", "label": "Est. Total Auction Lots", "default": 40, "min": 1}
+      ],
+      "outputs": [
+        {"label": "Tax-Deductible Donor Amount", "formula": "Math.max(0, bid - fmv)", "format": "usd"},
+        {"label": "IRS Quid Pro Quo Notice?", "formula": "bid > 75 ? 1 : 0", "format": "yesno", "danger": true},
+        {"label": "Est. Gross Auction Revenue", "formula": "bid * lots", "format": "usd"}
+      ]
+    },
+    "pdf_title": "501(c)(3) CHARITY GALA & SILENT AUCTION LEDGER (SAMPLE)",
+    "pdf_subtitle": "In-Kind Gifts, Fair Market Value (FMV) & Quid Pro Quo Audit Record",
+    "pdf_sign_label": "Event Date / Treasurer Sign",
+    "pdf_notes_label": "RECEIPT VERIFICATION / BOARD AUDIT NOTES / DEPOSIT BATCH #:",
+    "pdf_cta_headline": "KEEP EVERY GALA DONATION & FMV RECORD IRS AUDIT-READY",
+    "pdf_col_widths": [24, 58, 34, 34, 42],
+    "pdf_fields": [
+      {"id": "company", "label": "501(c)(3) Organization & EIN", "placeholder": "Hope Foundation (EIN 12-3456789)"},
+      {"id": "asset_id", "label": "Gala / Fundraiser Event Name", "placeholder": "Annual Winter Benefit Gala"},
+      {"id": "extra", "label": "Treasurer / Auditor Name", "placeholder": "J. Miller, CPA"}
+    ],
+    "pdf_columns": ["Lot #", "Item Description & Donor", "Est. FMV ($)", "Winning Bid ($)", "Deductible ($)"],
+    "pdf_rows": [
+      ["01", "", "", "", ""],
+      ["02", "", "", "", ""],
+      ["03", "", "", "", ""],
+      ["04", "", "", "", ""],
+      ["05", "", "", "", ""],
+      ["06", "", "", "", ""],
+      ["07", "", "", "", ""],
+      ["08", "", "", "", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: 501(c)(3) Silent Auction & Charity Gala Ledger PDF + FMV Calculator",
+    "pinterest_tags": "#nonprofit #charitygala #silentauction #501c3 #fundraising"
+  },
+  {
+    "asin": "B0HR9ZTP3D",
+    "slug": "emergency-food-water-fifo-calculator",
+    "short_name": "Emergency Food & Water FIFO Stockpile Calculator",
+    "book_title": "Emergency Food and Water Supply Rotation Log Book",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HR9ZTP3D",
+    "category_badge": "14 to 90-Day FIFO Preparedness",
+    "meta_desc": "Free Emergency Food Calorie & Water Supply Calculator + Printable FIFO Stockpile Rotation & Expiration Tracker PDF.",
+    "pain_headline": "Stop Wasting Hundreds of Dollars on Expired Emergency Food",
+    "pain_text": "Spreadsheets disappear when the power goes out. Track every #10 can, water barrel, calorie burn rate, and FIFO expiration date offline in a bound Emergency Food & Water Supply Rotation Log Book.",
+    "calculator": {
+      "button_text": "Calculate Stockpile Calories & Water",
+      "note": "FEMA minimum is 1 gal water/person/day; 1.5 gal/day is safer for cooking and hygiene.",
+      "inputs": [
+        {"id": "people", "label": "Household Members", "default": 4, "min": 1},
+        {"id": "days", "label": "Target Supply Duration (Days)", "type": "select", "default": 30, "options": [{"label": "14 Days", "value": 14}, {"label": "30 Days", "value": 30}, {"label": "60 Days", "value": 60}, {"label": "90 Days", "value": 90}]},
+        {"id": "kcal", "label": "Daily Calories / Person", "default": 2000, "min": 1200, "step": 100},
+        {"id": "wgal", "label": "Water / Person / Day (gal)", "default": 1.5, "min": 1, "step": 0.5}
+      ],
+      "outputs": [
+        {"label": "Total Calories Required", "formula": "people * days * kcal", "format": "int", "suffix": " kcal"},
+        {"label": "Total Water Needed", "formula": "people * days * wgal", "format": "int", "suffix": " gal"},
+        {"label": "Est. #10 Cans (~2,000 kcal ea)", "formula": "Math.ceil((people * days * kcal) / 2000)", "format": "int", "suffix": " cans"}
+      ]
+    },
+    "pdf_title": "EMERGENCY FOOD & WATER FIFO ROTATION LOG (SAMPLE)",
+    "pdf_subtitle": "Offline Stockpile Inventory, Calorie Burn & Expiration Audit Sheet",
+    "pdf_sign_label": "Audit Date / Next Rotation",
+    "pdf_notes_label": "WATER TREATMENT DATES / BATTERY & FILTER CHECKS / ROTATION NOTES:",
+    "pdf_cta_headline": "KEEP YOUR ENTIRE 90-DAY STOCKPILE ORGANIZED OFFLINE",
+    "pdf_col_widths": [46, 36, 34, 38, 38],
+    "pdf_fields": [
+      {"id": "company", "label": "Household / Storage Location", "placeholder": "Basement Pantry - Rack A"},
+      {"id": "asset_id", "label": "Target Horizon (14–90 Days)", "placeholder": "60-Day Family Supply"},
+      {"id": "extra", "label": "Household Size / Daily kcal", "placeholder": "4 People / 8,000 kcal/day"}
+    ],
+    "pdf_columns": ["Food / Water Item", "Qty & Unit", "Total kcal", "Best-By Date", "Rotated OK"],
+    "pdf_rows": [
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"],
+      ["", "", "", "", "[  ]"]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Emergency Food & Water FIFO Rotation Log PDF + Calorie Calculator",
+    "pinterest_tags": "#emergencypreparedness #foodstorage #pantryinventory #prepping #printabletracker"
+  },
+  {
+    "asin": "B0HPKSBZ9N",
+    "slug": "warehouse-safety-training-onboarding-calculator",
+    "short_name": "Warehouse Seasonal Safety Training Calculator",
+    "book_title": "Seasonal Staff & Warehouse Safety Training Register",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HPKSBZ9N",
+    "category_badge": "OSHA Temp Onboarding Compliance",
+    "meta_desc": "Free Warehouse Temp Worker Safety Onboarding & PPE Cost Calculator + Printable OSHA Training Sign-Off Register PDF.",
+    "pain_headline": "Temp Worker Injuries Trigger Immediate OSHA Joint-Employer Audits",
+    "pain_text": "OSHA holds host warehouses legally responsible for seasonal worker safety training. Document every temp hire's pedestrian-zone, conveyor, and PPE orientation with signed, dated entries in one bound register.",
+    "calculator": {
+      "button_text": "Calculate Onboarding Hours & Risk",
+      "note": "OSHA holds host employers liable for undocumented temporary worker safety training.",
+      "inputs": [
+        {"id": "hires", "label": "Seasonal / Temp Hires", "default": 25, "min": 1},
+        {"id": "hrs", "label": "Safety Onboarding Hours / Hire", "default": 2.5, "min": 0.5, "step": 0.5},
+        {"id": "ppe", "label": "PPE Kit Cost / Worker ($)", "default": 35, "min": 0},
+        {"id": "fine", "label": "OSHA Serious Violation ($)", "default": 16131, "min": 1000}
+      ],
+      "outputs": [
+        {"label": "Total Safety Training Hours", "formula": "hires * hrs", "format": "dec1", "suffix": " hrs"},
+        {"label": "Total PPE Budget", "formula": "hires * ppe", "format": "usd"},
+        {"label": "Per-Violation OSHA Exposure", "formula": "fine", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "SEASONAL STAFF & WAREHOUSE SAFETY TRAINING REGISTER (SAMPLE)",
+    "pdf_subtitle": "Temp Worker Onboarding: Forklift Pedestrian, Conveyor & PPE Sign-Off",
+    "pdf_sign_label": "Training Date / Trainer Sign",
+    "pdf_notes_label": "PPE ISSUED / LANGUAGE ACCOMMODATIONS / SUPERVISOR VERIFICATION:",
+    "pdf_cta_headline": "PROTECT YOUR WAREHOUSE WITH SIGNED, BOUND ONBOARDING PROOF",
+    "pdf_col_widths": [46, 48, 24, 24, 50],
+    "pdf_fields": [
+      {"id": "company", "label": "Warehouse / Facility Name", "placeholder": "Midwest Fulfillment Hub #3"},
+      {"id": "asset_id", "label": "Staffing Agency / Cohort", "placeholder": "Peak Q4 Cohort A"},
+      {"id": "extra", "label": "Safety Trainer Name", "placeholder": "R. Carter, EHS Mgr"}
+    ],
+    "pdf_columns": ["Worker Full Name", "Badge / Agency ID", "Ped/Conv", "PPE OK", "Worker Signature"],
+    "pdf_rows": [
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""],
+      ["", "", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Warehouse Seasonal Staff Safety Training Register PDF + Calculator",
+    "pinterest_tags": "#warehousesafety #OSHA #onboarding #safetytraining #HRcompliance"
+  },
+  {
+    "asin": "B0HRSH2S2Z",
+    "slug": "watch-collector-portfolio-drift-calculator",
+    "short_name": "Watch Collector Insurance & Accuracy Calculator",
+    "book_title": "Watch Collector Log Book (Provenance & Timegrapher Register)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HRSH2S2Z",
+    "category_badge": "Horology & Insurance Provenance",
+    "meta_desc": "Free Watch Collection Insurance Value, Service Reserve & Timegrapher Drift Calculator + Printable Horology Provenance Log PDF.",
+    "pain_headline": "Keep Serial Numbers, Timegrapher Rates & Appraisals Safe Offline",
+    "pain_text": "If a timepiece is stolen or sent for service, insurers demand documented serial numbers, purchase receipts, and appraisal history. Maintain a refined, offline paper ledger for your entire luxury and vintage watch portfolio.",
+    "calculator": {
+      "button_text": "Calculate Portfolio Value & Drift",
+      "note": "Specialized jewelry/watch insurance typically costs ~1.2%–1.8% of appraised value annually.",
+      "inputs": [
+        {"id": "watches", "label": "Watches in Collection", "default": 8, "min": 1},
+        {"id": "avgval", "label": "Avg Watch Value ($)", "default": 4500, "min": 100, "step": 100},
+        {"id": "drift", "label": "Measured Drift (sec / day)", "default": 4, "min": 0, "step": 0.5},
+        {"id": "svc", "label": "5-Yr Overhaul Reserve / Watch ($)", "default": 650, "min": 0, "step": 50}
+      ],
+      "outputs": [
+        {"label": "Total Portfolio Value", "formula": "watches * avgval", "format": "usd"},
+        {"label": "30-Day Cumulative Drift", "formula": "drift * 30", "format": "int", "suffix": " sec"},
+        {"label": "5-Yr Service Fund Needed", "formula": "watches * svc", "format": "usd"},
+        {"label": "Est. Annual Insurance (1.5%)", "formula": "watches * avgval * 0.015", "format": "usd"}
+      ]
+    },
+    "pdf_title": "WATCH COLLECTOR PROVENANCE & TIMEGRAPHER LOG (SAMPLE)",
+    "pdf_subtitle": "Luxury & Vintage Timepiece Portfolio, Accuracy & Insurance Record",
+    "pdf_sign_label": "Date / Appraiser or Owner",
+    "pdf_notes_label": "BOX & PAPERS STATUS / STRAP SIZE / WATCHMAKER SERVICE NOTES:",
+    "pdf_cta_headline": "ARCHIVE YOUR COLLECTION'S PROVENANCE IN A BOUND LEDGER",
+    "pdf_col_widths": [48, 38, 34, 36, 36],
+    "pdf_fields": [
+      {"id": "company", "label": "Collector / Vault Name", "placeholder": "Private Collection"},
+      {"id": "asset_id", "label": "Brand / Reference / Serial #", "placeholder": "Omega 310.30.42.50"},
+      {"id": "extra", "label": "Caliber / Purchase Year", "placeholder": "Cal. 3861 / 2024"}
+    ],
+    "pdf_columns": ["Position / Event", "Rate (s/day)", "Amplitude", "Beat Error", "Date / Value ($)"],
+    "pdf_rows": [
+      ["Dial Up (DU)", "", "", "", ""],
+      ["Dial Down (DD)", "", "", "", ""],
+      ["Crown Down (CD)", "", "", "", ""],
+      ["Crown Up (CU)", "", "", "", ""],
+      ["Water Resistance Test", "", "", "", ""],
+      ["Last Overhaul / Service", "", "", "", ""],
+      ["Insurance Appraisal", "", "", "", ""],
+      ["Provenance / Receipt #", "", "", "", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Watch Collector Provenance & Timegrapher Log PDF + Portfolio Calculator",
+    "pinterest_tags": "#watchcollector #horology #luxurywatches #watchcollection #printablelog"
+  },
+  {
+    "asin": "B0HRVNCFRQ",
+    "slug": "commercial-pest-control-ipm-calculator",
+    "short_name": "Commercial Pest Control & IPM Audit Calculator",
+    "book_title": "Commercial Pest Control and IPM Inspection Log Book",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HRVNCFRQ",
+    "category_badge": "Food Safety & EPA IPM Compliance",
+    "meta_desc": "Free Commercial IPM Trap Inspection & EPA Chemical Mix Calculator + Printable Pest Control Inspection Log PDF for food facilities.",
+    "pain_headline": "Pass FDA, SQF & Health Department Food Safety Audits Without Stress",
+    "pain_text": "Food-grade warehouses and kitchens face immediate audit findings if bait station checks or EPA chemical dilution logs are incomplete. Keep every sighting, trap trend, and pesticide application bound in one inspection-ready IPM book.",
+    "calculator": {
+      "button_text": "Calculate IPM Inspections & Mix",
+      "note": "Always follow the exact EPA product label dilution rate and retain SDS sheets alongside your IPM logbook.",
+      "inputs": [
+        {"id": "stations", "label": "Bait Stations & Traps", "default": 32, "min": 1},
+        {"id": "visits", "label": "Service Visits / Month", "default": 2, "min": 1},
+        {"id": "ozgal", "label": "EPA Label Rate (fl oz / gal)", "default": 0.8, "min": 0.1, "step": 0.1},
+        {"id": "gallons", "label": "Finished Spray Applied (gal)", "default": 5, "min": 0.5, "step": 0.5}
+      ],
+      "outputs": [
+        {"label": "Annual Trap Checks Logged", "formula": "stations * visits * 12", "format": "int"},
+        {"label": "Concentrate Required", "formula": "ozgal * gallons", "format": "dec1", "suffix": " fl oz"},
+        {"label": "Annual Audit Reports", "formula": "visits * 12", "format": "int"}
+      ]
+    },
+    "pdf_title": "COMMERCIAL PEST CONTROL & IPM INSPECTION LOG (SAMPLE)",
+    "pdf_subtitle": "Sighting, Trap Monitoring & EPA Chemical Application Food Safety Record",
+    "pdf_sign_label": "Service Date / Licensed Tech",
+    "pdf_notes_label": "SANITATION DEFICIENCIES / EXCLUSION GAPS / CORRECTIVE ACTIONS:",
+    "pdf_cta_headline": "KEEP YOUR FACILITY 100% READY FOR HEALTH & SQF INSPECTIONS",
+    "pdf_col_widths": [36, 46, 38, 34, 38],
+    "pdf_fields": [
+      {"id": "company", "label": "Facility / Kitchen Name", "placeholder": "FreshPack Foods Plant 2"},
+      {"id": "asset_id", "label": "PCO License # / Company", "placeholder": "Lic #PC-90412"},
+      {"id": "extra", "label": "EPA Reg # / Active Ingred.", "placeholder": "EPA #432-1255"}
+    ],
+    "pdf_columns": ["Zone / Trap #", "Activity / Sighting", "Product / Rate", "Qty Applied", "Status OK"],
+    "pdf_rows": [
+      ["Exterior Perimeter", "", "", "", "[  ]"],
+      ["Receiving / Docks", "", "", "", "[  ]"],
+      ["Dry Storage", "", "", "", "[  ]"],
+      ["Production / Prep", "", "", "", "[  ]"],
+      ["Waste / Dumpster", "", "", "", "[  ]"],
+      ["ILM / Fly Lights", "", "", "", "[  ]"],
+      ["Door Sweeps / Seals", "", "", "", "[  ]"],
+      ["Follow-Up Required", "", "", "", "[  ]"]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Commercial Pest Control & IPM Inspection Log PDF + EPA Calculator",
+    "pinterest_tags": "#pestcontrol #foodsafety #IPM #restaurantmanagement #auditchecklist"
+  },
+  {
+    "asin": "B0HQFHYLQZ",
+    "slug": "goat-kidding-gestation-herd-calculator",
+    "short_name": "Goat Kidding, Scrapie Tag & Herd Calculator",
+    "book_title": "Goat Kidding and Breeding Log Book (Commercial Herd Compliance)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HQFHYLQZ",
+    "category_badge": "USDA Scrapie & Herd Compliance",
+    "meta_desc": "Free Goat Kidding Season, Scrapie Ear Tag & Gestation Calculator + Printable Quad Birth & Medication Withdrawal Log PDF.",
+    "pain_headline": "Never Lose Track of Quad Births, Scrapie Tags & Drug Withdrawals",
+    "pain_text": "Barn dust and cold hands ruin phone screens during kidding season. Keep every breeding date, quad birth weight, USDA Scrapie tag ID, and milk/meat medication withdrawal window permanently logged in one barn-tough bound book.",
+    "calculator": {
+      "button_text": "Calculate Kidding & Tag Needs",
+      "note": "Standard goat gestation is 150 days (145 days for Nigerian Dwarf). Order 10% extra USDA Scrapie tags.",
+      "inputs": [
+        {"id": "does", "label": "Breeding Does", "default": 24, "min": 1},
+        {"id": "kidsdoe", "label": "Avg Kids per Doe", "default": 1.8, "min": 1, "step": 0.1},
+        {"id": "gest", "label": "Breed Gestation (Days)", "type": "select", "default": 150, "options": [{"label": "Standard Breeds (150 days)", "value": 150}, {"label": "Miniature / Nigerian Dwarf (145 days)", "value": 145}]}
+      ],
+      "outputs": [
+        {"label": "Expected Kids This Season", "formula": "Math.round(does * kidsdoe)", "format": "int", "suffix": " kids"},
+        {"label": "Scrapie Tags to Order (+10%)", "formula": "Math.ceil(does * kidsdoe * 1.1)", "format": "int", "suffix": " tags"},
+        {"label": "Gestation Window", "formula": "gest", "format": "int", "suffix": " days"}
+      ]
+    },
+    "pdf_title": "GOAT KIDDING, SCRAPIE TAG & WITHDRAWAL LOG (SAMPLE)",
+    "pdf_subtitle": "Quad Birth, Sire/Dam Lineage & Livestock Medication Compliance Record",
+    "pdf_sign_label": "Kidding Date / Herdsman",
+    "pdf_notes_label": "COLOSTRUM / CDT VACCINE / MEDICATION WITHDRAWAL CLEARANCE DATES:",
+    "pdf_cta_headline": "KEEP YOUR BARN RECORDS READY FOR USDA & BUYER AUDITS",
+    "pdf_col_widths": [34, 36, 42, 40, 40],
+    "pdf_fields": [
+      {"id": "company", "label": "Farm / Ranch Name", "placeholder": "Cedar Creek Dairy Goats"},
+      {"id": "asset_id", "label": "Dam ID & Sire ID", "placeholder": "Doe #114 x Buck #08"},
+      {"id": "extra", "label": "Premises / Flock ID", "placeholder": "USDA Flock #TX-4910"}
+    ],
+    "pdf_columns": ["Kid # / Sex", "Birth Wt (lb)", "Scrapie Tag ID", "Med / Dose", "Withdrawal End"],
+    "pdf_rows": [
+      ["Kid 1:", "", "", "", ""],
+      ["Kid 2:", "", "", "", ""],
+      ["Kid 3:", "", "", "", ""],
+      ["Kid 4:", "", "", "", ""],
+      ["Dam Post-Birth", "Temp:", "Placenta OK:", "", ""],
+      ["CDT / BoSe", "", "", "", ""],
+      ["Dewormer / FAMACHA", "", "", "", ""],
+      ["Weaning / Sale", "", "", "", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Goat Kidding & Scrapie Tag Log PDF + Herd Season Calculator",
+    "pinterest_tags": "#goatfarming #homesteading #livestock #kiddingseason #farmrecords"
+  },
+  {
+    "asin": "B0HSQ99LG5",
+    "slug": "diesel-mechanic-fmcsa-pm-calculator",
+    "short_name": "Diesel Fleet PM & FMCSA 49 CFR 396 Calculator",
+    "book_title": "Diesel Mechanic Log Book (FMCSA 49 CFR Part 396 Compliance)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HSQ99LG5",
+    "category_badge": "FMCSA 49 CFR Part 396",
+    "meta_desc": "Free Heavy-Duty Diesel Fleet PM Interval & Cost Calculator + Printable FMCSA 49 CFR Part 396 Mechanic Maintenance Log PDF.",
+    "pain_headline": "Pass DOT / FMCSA Part 396 Audits & Prevent Out-of-Service Downtime",
+    "pain_text": "One DOT Out-of-Service order costs $1,200+ per day in lost freight and fines. Document every brake adjustment, DPF regen, oil sample, and torque spec in a shop-tough Diesel Mechanic Log Book built for FMCSA 49 CFR Part 396.",
+    "calculator": {
+      "button_text": "Calculate Fleet PM Schedule & Budget",
+      "note": "FMCSA 49 CFR 396.3 requires systematic inspection, repair, and retained maintenance records for every commercial vehicle.",
+      "inputs": [
+        {"id": "trucks", "label": "Heavy-Duty Trucks in Fleet", "default": 6, "min": 1},
+        {"id": "miles", "label": "Avg Miles / Truck / Month", "default": 8500, "min": 500, "step": 500},
+        {"id": "interval", "label": "PM Service Interval (Miles)", "default": 15000, "min": 3000, "step": 1000},
+        {"id": "pmcost", "label": "Avg PM Parts + Labor ($)", "default": 550, "min": 50, "step": 25}
+      ],
+      "outputs": [
+        {"label": "Annual Fleet PM Services", "formula": "Math.ceil((trucks * miles * 12) / Math.max(1000, interval))", "format": "int"},
+        {"label": "Annual Fleet PM Budget", "formula": "Math.ceil((trucks * miles * 12) / Math.max(1000, interval)) * pmcost", "format": "usd"},
+        {"label": "Daily Out-of-Service Risk", "formula": "trucks * 1200", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "HEAVY-DUTY DIESEL MECHANIC & FMCSA 396 LOG (SAMPLE)",
+    "pdf_subtitle": "Preventive Maintenance, Parts, Torque & DOT Compliance Record",
+    "pdf_sign_label": "Date / Certified Mechanic",
+    "pdf_notes_label": "PARTS USED / OIL SAMPLE # / DPF & BRAKE MEASUREMENTS / NEXT PM DUE:",
+    "pdf_cta_headline": "KEEP EVERY TRUCK UNIT DOT-READY WITH A BOUND SHOP LOGBOOK",
+    "pdf_col_widths": [36, 52, 24, 24, 56],
+    "pdf_fields": [
+      {"id": "company", "label": "Fleet / Repair Shop Name", "placeholder": "IronHorse Freight LLC"},
+      {"id": "asset_id", "label": "Unit # / VIN (Last 6) / Engine", "placeholder": "Unit 204 / DD15"},
+      {"id": "extra", "label": "Odometer / Engine Hours", "placeholder": "412,500 mi / 11,420 hrs"}
+    ],
+    "pdf_columns": ["System", "FMCSA 396 / PM Check", "OK", "REPAIR", "Spec / Action Taken"],
+    "pdf_rows": [
+      ["Air Brakes", "Pushrod stroke, drums, air leaks", "[  ]", "[  ]", ""],
+      ["Steering / Susp", "Kingpins, tie rods, air bags, shocks", "[  ]", "[  ]", ""],
+      ["Engine & Fluids", "Oil/filters, coolant, fuel/water sep", "[  ]", "[  ]", ""],
+      ["Aftertreatment", "DPF diff pressure, DEF, regen check", "[  ]", "[  ]", ""],
+      ["Tires & Hubs", "Tread depth (4/32 steer), hub oil", "[  ]", "[  ]", ""],
+      ["Drivetrain", "Trans/diff fluid, U-joints, fifth wheel", "[  ]", "[  ]", ""],
+      ["Electrical / DOT", "All lights, ABS lamp, batteries", "[  ]", "[  ]", ""],
+      ["Road Test", "Braking, gauges, leaks post-service", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Diesel Mechanic FMCSA 49 CFR 396 Log PDF + Fleet PM Calculator",
+    "pinterest_tags": "#dieselmechanic #fleetmaintenance #FMCSA #trucking #DOTcompliance"
+  },
+  {
+    "asin": "B0HSXZF2Y2",
+    "slug": "commercial-septic-tank-pumping-calculator",
+    "short_name": "Commercial Septic Pumping & Inspection Calculator",
+    "book_title": "Septic Tank Maintenance Log for Commercial Property",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HSXZF2Y2",
+    "category_badge": "Health Dept Wastewater Compliance",
+    "meta_desc": "Free Commercial Septic Tank Pumping Interval Calculator & Printable Onsite Wastewater Inspection Log PDF for health department compliance.",
+    "pain_headline": "Prevent $25,000+ Drainfield Failures & Health Department Citations",
+    "pain_text": "Commercial onsite wastewater systems fail when grease traps and sludge levels go unmonitored. Keep every pump-out manifest, scum/sludge depth measurement, and effluent filter cleaning bound for instant county inspection.",
+    "calculator": {
+      "button_text": "Calculate Pump-Out Interval",
+      "note": "Restaurants and high-grease properties accumulate solids 2x–3x faster than standard commercial offices.",
+      "inputs": [
+        {"id": "tank", "label": "Septic Tank Capacity (gal)", "default": 3000, "min": 500, "step": 250},
+        {"id": "flow", "label": "Est. Daily Flow (gal / day)", "default": 800, "min": 100, "step": 50},
+        {"id": "factor", "label": "Property Waste Load Type", "type": "select", "default": 1.5, "options": [{"label": "Office / Warehouse (1.0x)", "value": 1.0}, {"label": "Retail / Multi-Unit (1.5x)", "value": 1.5}, {"label": "Restaurant / High Grease (2.5x)", "value": 2.5}]}
+      ],
+      "outputs": [
+        {"label": "Recommended Pump Interval", "formula": "Math.max(3, Math.round((tank / Math.max(50, flow * factor)) * 1.8))", "format": "int", "suffix": " months"},
+        {"label": "Est. Pump-Outs per Year", "formula": "Math.max(1, Math.round(12 / Math.max(3, Math.round((tank / Math.max(50, flow * factor)) * 1.8))))", "format": "int", "suffix": " /yr"},
+        {"label": "Recommended Inspections / Yr", "formula": "4", "format": "int", "suffix": " checks"}
+      ]
+    },
+    "pdf_title": "COMMERCIAL SEPTIC & WASTEWATER MAINTENANCE LOG (SAMPLE)",
+    "pdf_subtitle": "Onsite Wastewater Inspection, Sludge Depth & Health Dept Record",
+    "pdf_sign_label": "Date / Licensed Inspector",
+    "pdf_notes_label": "HAULER MANIFEST # / GALLONS PUMPED / DRAINFIELD OBSERVATIONS:",
+    "pdf_cta_headline": "PROTECT YOUR PROPERTY WITH HEALTH-DEPT READY WASTEWATER LOGS",
+    "pdf_col_widths": [46, 56, 22, 22, 46],
+    "pdf_fields": [
+      {"id": "company", "label": "Commercial Property Name", "placeholder": "Pinewood Plaza Retail"},
+      {"id": "asset_id", "label": "Permit # / Tank Capacity", "placeholder": "Permit #WW-882 / 3,000 gal"},
+      {"id": "extra", "label": "Pumper / Service Company", "placeholder": "ClearFlow Septic Inc."}
+    ],
+    "pdf_columns": ["Component", "Inspection / Measurement", "PASS", "FAIL", "Depth / Notes"],
+    "pdf_rows": [
+      ["Access Risers & Lids", "Secure, watertight, no cracks", "[  ]", "[  ]", ""],
+      ["Scum Layer Depth", "Measure top crust thickness (in)", "[  ]", "[  ]", ""],
+      ["Sludge Layer Depth", "Measure bottom solids (in)", "[  ]", "[  ]", ""],
+      ["Inlet / Outlet Baffles", "Intact, unobstructed flow", "[  ]", "[  ]", ""],
+      ["Effluent Filter", "Removed, rinsed, reinstalled", "[  ]", "[  ]", ""],
+      ["Grease Trap (if any)", "Grease depth < 25% capacity", "[  ]", "[  ]", ""],
+      ["Pump / Float Alarms", "High-water alarm & cycle count", "[  ]", "[  ]", ""],
+      ["Drainfield Surface", "No ponding, odor, or lush stripes", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Commercial Septic Tank Inspection Log PDF + Pump Interval Calculator",
+    "pinterest_tags": "#propertymanagement #septictank #wastewater #facilitymanagement #compliancelog"
+  },
+  {
+    "asin": "B0HV5XG2GL",
+    "slug": "organic-farm-harvest-mass-balance-calculator",
+    "short_name": "USDA NOP Organic Harvest & Mass Balance Calculator",
+    "book_title": "Organic Farm Harvest Audit Log Book (USDA NOP 7 CFR 205 & FSMA)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HV5XG2GL",
+    "category_badge": "USDA NOP 7 CFR 205 & FSMA",
+    "meta_desc": "Free USDA NOP Organic Mass Balance & Lot Traceability Calculator + Printable Organic Harvest Audit & Cleanout Log PDF.",
+    "pain_headline": "Pass USDA NOP & FSMA Traceability Audits on the First Inspection",
+    "pain_text": "Organic certifiers perform strict mass-balance audits comparing field yields against shipped lot codes. Track 200 full harvest lots, equipment cleanouts, and pack-out balance in one 8.5x11 bound USDA NOP logbook.",
+    "calculator": {
+      "button_text": "Calculate Mass Balance & Lot Count",
+      "note": "USDA NOP 7 CFR 205.103 requires traceable audit trails linking field harvest yields to final shipped lot sales.",
+      "inputs": [
+        {"id": "acres", "label": "Harvested Organic Acres", "default": 12, "min": 0.25, "step": 0.25},
+        {"id": "yield_ac", "label": "Est. Yield (lbs / Acre)", "default": 8500, "min": 100, "step": 100},
+        {"id": "pack_pct", "label": "Pack-Out Efficiency (%)", "default": 85, "min": 10},
+        {"id": "lot_lbs", "label": "Avg Traceability Lot Size (lbs)", "default": 500, "min": 10, "step": 10}
+      ],
+      "outputs": [
+        {"label": "Gross Field Harvest", "formula": "acres * yield_ac", "format": "int", "suffix": " lbs"},
+        {"label": "Shipped Organic Balance", "formula": "acres * yield_ac * (pack_pct / 100)", "format": "int", "suffix": " lbs"},
+        {"label": "Lot Traceability Codes", "formula": "Math.ceil((acres * yield_ac * (pack_pct / 100)) / Math.max(10, lot_lbs))", "format": "int", "suffix": " lots"},
+        {"label": "Cull / Shrinkage Loss", "formula": "acres * yield_ac * (1 - (pack_pct / 100))", "format": "int", "suffix": " lbs"}
+      ]
+    },
+    "pdf_title": "ORGANIC FARM HARVEST & MASS BALANCE AUDIT LOG (SAMPLE)",
+    "pdf_subtitle": "USDA NOP 7 CFR 205 & FSMA Lot Traceability and Cleanout Record",
+    "pdf_sign_label": "Harvest Date / QA Sign",
+    "pdf_notes_label": "EQUIPMENT CLEANOUT VERIFICATION / BUFFER ZONE CHECK / BUYER INVOICE #:",
+    "pdf_cta_headline": "PASS YOUR USDA ORGANIC CERTIFIER AUDIT WITH 200 BOUND LOT RECORDS",
+    "pdf_col_widths": [34, 46, 36, 38, 38],
+    "pdf_fields": [
+      {"id": "company", "label": "Certified Organic Farm Name", "placeholder": "SunRidge Organic Produce"},
+      {"id": "asset_id", "label": "Certifier & Organic Cert #", "placeholder": "CCOF #ORG-44120"},
+      {"id": "extra", "label": "Field / Block & Crop", "placeholder": "Block C2 / Organic Kale"}
+    ],
+    "pdf_columns": ["Lot Code", "Field / Equipment Clean", "Harvest Wt", "Shipped Wt", "Cull / Balance"],
+    "pdf_rows": [
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""],
+      ["", "Sanitized [  ]", "", "", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: USDA NOP Organic Farm Harvest Audit Log PDF + Mass Balance Calculator",
+    "pinterest_tags": "#organicfarming #USDANOP #FSMA #farmmanagement #harvestlog"
+  },
+  {
+    "asin": "B0HVJZ4DY2",
+    "slug": "nfpa-80-fire-door-inspection-calculator",
+    "short_name": "NFPA 80 Fire Door 13-Point Audit Calculator",
+    "book_title": "Fire Door Inspection Log Book (NFPA 80 13-Point Audit)",
+    "imprint": "Industrial Safety Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HVJZ4DY2",
+    "category_badge": "NFPA 80 Fire & Life Safety",
+    "meta_desc": "Free NFPA 80 Fire Door Inspection Hours & CAPA Repair Budget Calculator + Printable 13-Point Swinging Fire Door Checklist PDF.",
+    "pain_headline": "Pass Joint Commission & Fire Marshal NFPA 80 Audits Every Year",
+    "pain_text": "NFPA 80 mandates annual 13-point inspections on every swinging fire door with exact clearance gap checks (1/8 in perimeter, 3/4 in bottom). Document 192 full door assemblies and CAPA repairs in one bound 8.5x11 audit book.",
+    "calculator": {
+      "button_text": "Calculate NFPA 80 Audit Scope & CAPA",
+      "note": "NFPA 80 requires verifying all 13 points annually, including <= 1/8 in head/jamb gaps and <= 3/4 in undercut.",
+      "inputs": [
+        {"id": "doors", "label": "Fire-Rated Doors in Building", "default": 60, "min": 1},
+        {"id": "mins", "label": "Inspection Time / Door (min)", "default": 8, "min": 2},
+        {"id": "fail_pct", "label": "Est. Deficiency Rate (%)", "default": 25, "min": 0},
+        {"id": "repair", "label": "Avg CAPA Repair Cost / Door ($)", "default": 220, "min": 0, "step": 10}
+      ],
+      "outputs": [
+        {"label": "Total Audit Points Checked", "formula": "doors * 13", "format": "int"},
+        {"label": "Est. Inspection Labor", "formula": "(doors * mins) / 60", "format": "dec1", "suffix": " hrs"},
+        {"label": "Est. Deficient Doors (CAPA)", "formula": "Math.ceil(doors * (fail_pct / 100))", "format": "int", "suffix": " doors"},
+        {"label": "Est. Remediation Budget", "formula": "Math.ceil(doors * (fail_pct / 100)) * repair", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "NFPA 80 FIRE DOOR 13-POINT INSPECTION LOG (SAMPLE)",
+    "pdf_subtitle": "Swinging Assembly Clearance Gaps, Hardware & CAPA Audit Record",
+    "pdf_sign_label": "Audit Date / Inspector Sign",
+    "pdf_notes_label": "CLEARANCE GAPS (HEAD / LATCH / HINGE / BOTTOM) & CAPA WORK ORDER #:",
+    "pdf_cta_headline": "DOCUMENT 192 FIRE DOORS IN ONE AUDIT-READY NFPA 80 LOGBOOK",
+    "pdf_col_widths": [42, 62, 20, 20, 48],
+    "pdf_fields": [
+      {"id": "company", "label": "Building / Facility Name", "placeholder": "St. Jude Medical Wing"},
+      {"id": "asset_id", "label": "Door ID # / Location / Rating", "placeholder": "FD-204 / Stair B / 90-Min"},
+      {"id": "extra", "label": "Door Material (Steel / Wood)", "placeholder": "Hollow Metal Steel"}
+    ],
+    "pdf_columns": ["NFPA 80 Point", "Inspection Requirement", "PASS", "FAIL", "Gap / CAPA Note"],
+    "pdf_rows": [
+      ["1. Label & Frame", "Fire label legible; frame & door undamaged", "[  ]", "[  ]", ""],
+      ["2. Clearances", "Top/sides <= 1/8 in; bottom <= 3/4 in", "[  ]", "[  ]", ""],
+      ["3. Glazing & Lite", "Glass, vision frames & beads intact", "[  ]", "[  ]", ""],
+      ["4. Self-Closing", "Closes & latches fully from open pos.", "[  ]", "[  ]", ""],
+      ["5. Latching Bolt", "Positive latching; no taped/blocked strike", "[  ]", "[  ]", ""],
+      ["6. Hinges & Hardware", "No missing screws; listed hardware only", "[  ]", "[  ]", ""],
+      ["7. Seals & Gaskets", "Smoke/intumescent seals verified intact", "[  ]", "[  ]", ""],
+      ["8. No Field Mods", "No unapproved holes, wedges, or stops", "[  ]", "[  ]", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: NFPA 80 Fire Door 13-Point Inspection PDF + CAPA Budget Calculator",
+    "pinterest_tags": "#NFPA80 #firesafety #lifesafety #facilitymanagement #fireinspector"
+  },
+  {
+    "asin": "B0HTMK3XRX",
+    "slug": "dea-controlled-substance-count-calculator",
+    "short_name": "DEA 21 CFR 1304 Narcotics Count Calculator",
+    "book_title": "Controlled Substance & Narcotics Count Log Book (21 CFR Part 1304)",
+    "imprint": "Clinical Compliance Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HTMK3XRX",
+    "category_badge": "DEA 21 CFR Part 1304 Clinic Audit",
+    "meta_desc": "Free DEA Controlled Substance Perpetual Inventory & Shift Count Calculator + Printable Narcotics Count & Witnessed Waste Log PDF.",
+    "pain_headline": "Pass DEA 21 CFR Part 1304 Clinic Audits With Zero Discrepancies",
+    "pain_text": "Loose narcotics sheets invite diversion and trigger severe DEA recordkeeping fines. Keep 1,800 pre-numbered shift counts, two-signature witnessed waste entries, and perpetual balances locked in one tamper-evident bound ledger.",
+    "calculator": {
+      "button_text": "Calculate Annual Shift Counts & Risk",
+      "note": "DEA 21 CFR Part 1304 requires complete, readily retrievable controlled substance inventory records retained for at least 2 years.",
+      "inputs": [
+        {"id": "skus", "label": "Controlled Drug SKUs Tracked", "default": 12, "min": 1},
+        {"id": "shifts", "label": "Shift Counts per Day", "default": 2, "min": 1},
+        {"id": "days", "label": "Clinic Operating Days / Yr", "default": 310, "min": 1},
+        {"id": "fine", "label": "DEA Recordkeeping Fine ($)", "default": 18759, "min": 1000}
+      ],
+      "outputs": [
+        {"label": "Annual Shift Counts Logged", "formula": "skus * shifts * days", "format": "int"},
+        {"label": "Ledgers Needed (1,800 Counts/Bk)", "formula": "Math.max(1, Math.ceil((skus * shifts * days) / 1800))", "format": "int", "suffix": " books"},
+        {"label": "Per-Violation DEA Penalty", "formula": "fine", "format": "usd", "danger": true}
+      ]
+    },
+    "pdf_title": "CONTROLLED SUBSTANCE & NARCOTICS COUNT LOG (SAMPLE)",
+    "pdf_subtitle": "DEA 21 CFR Part 1304 Perpetual Inventory & Witnessed Waste Sheet",
+    "pdf_sign_label": "Shift Date / Incoming & Outgoing",
+    "pdf_notes_label": "DISCREPANCY INVESTIGATION / DEA FORM 106 OR WITNESS VERIFICATION NOTES:",
+    "pdf_cta_headline": "NEVER USE LOOSE SHEETS FOR DEA SCHEDULE II-V NARCOTICS COUNTS",
+    "pdf_col_widths": [30, 48, 32, 40, 42],
+    "pdf_fields": [
+      {"id": "company", "label": "Clinic / Pharmacy / Vet Name", "placeholder": "Oakview Surgery Center"},
+      {"id": "asset_id", "label": "Drug Name, Strength & Schedule", "placeholder": "Hydromorphone 2mg/mL (C-II)"},
+      {"id": "extra", "label": "DEA Reg # / Lot & Exp", "placeholder": "Lot #492A / Exp 09/2027"}
+    ],
+    "pdf_columns": ["Date/Time", "Patient / Action / Rx", "Disp / Waste", "Bal Remaining", "2-Witness Initials"],
+    "pdf_rows": [
+      ["", "Opening Shift Count", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "Closing Shift Count", "", "", ""]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: DEA Controlled Substance Count & Witnessed Waste Log PDF + Calculator",
+    "pinterest_tags": "#nursing #clinicmanagement #vetmed #DEAcompliance #narcoticslog"
+  },
+  {
+    "asin": "B0HTRZJ53Q",
+    "slug": "long-range-ballistics-moa-mil-calculator",
+    "short_name": "Long-Range MIL / MOA & Barrel Life Calculator",
+    "book_title": "Long-Range Rifle Ballistics & Round-Count Data Book",
+    "imprint": "Tactical Precision Press",
+    "amazon_url": "https://www.amazon.com/dp/B0HTRZJ53Q",
+    "category_badge": "Precision Rifle & DOPE Data",
+    "meta_desc": "Free Long-Range Shooting MOA & MIL Scope Adjustment + Barrel Round-Count Calculator with Printable Cold-Bore DOPE Sheet PDF.",
+    "pain_headline": "Phone Batteries Die in the Cold — Your Bound DOPE Book Never Does",
+    "pain_text": "Track cold-bore shifts, density altitude, MIL/MOA elevation tables, and exact barrel round counts across 46 structured shooting sessions in one field-ready Long-Range Rifle Ballistics Data Book.",
+    "calculator": {
+      "button_text": "Calculate MOA / MIL & Barrel Wear",
+      "note": "Uses true 1 MOA = 1.047 in/100 yd and 1 MIL = 3.60 in/100 yd.",
+      "inputs": [
+        {"id": "dist", "label": "Target Distance (Yards)", "default": 600, "min": 25, "step": 25},
+        {"id": "drop", "label": "Measured Drop / Offset (Inches)", "default": 36, "min": 0.1, "step": 0.5},
+        {"id": "life", "label": "Est. Barrel Accuracy Life (rds)", "default": 2500, "min": 500, "step": 100},
+        {"id": "fired", "label": "Current Round Count Fired", "default": 650, "min": 0, "step": 10}
+      ],
+      "outputs": [
+        {"label": "Scope Adjustment (MOA)", "formula": "drop / (1.047 * Math.max(0.25, dist / 100))", "format": "dec2", "suffix": " MOA"},
+        {"label": "Scope Adjustment (MIL)", "formula": "drop / (3.6 * Math.max(0.25, dist / 100))", "format": "dec2", "suffix": " MIL"},
+        {"label": "Remaining Barrel Life", "formula": "Math.max(0, life - fired)", "format": "int", "suffix": " rds"},
+        {"label": "Barrel Wear", "formula": "Math.min(100, (fired / Math.max(1, life)) * 100)", "format": "pct"}
+      ]
+    },
+    "pdf_title": "LONG-RANGE BALLISTICS & COLD-BORE DOPE SHEET (SAMPLE)",
+    "pdf_subtitle": "MIL/MOA Elevation Table, Wind Call, Atmosphere & Round-Count Record",
+    "pdf_sign_label": "Date / Density Altitude",
+    "pdf_notes_label": "COLD-BORE SHIFT / BARREL CLEANING / ROUND COUNT TOTALS:",
+    "pdf_cta_headline": "STOP LOSING PROVEN DOPE TABLES — LOG 46 SESSIONS IN ONE FIELD BOOK",
+    "pdf_col_widths": [32, 36, 38, 42, 44],
+    "pdf_fields": [
+      {"id": "company", "label": "Rifle / Action / Optic", "placeholder": "Tikka T3x / Nightforce NX8"},
+      {"id": "asset_id", "label": "Caliber / Load / Muzzle Vel.", "placeholder": "6.5 CM / 140gr ELD-M / 2710 fps"},
+      {"id": "extra", "label": "Zero Range / Start Round Ct", "placeholder": "100 yd / 650 rds"}
+    ],
+    "pdf_columns": ["Range (yd)", "Elev (MIL/MOA)", "Wind (10 mph)", "Cold Bore", "Session Notes"],
+    "pdf_rows": [
+      ["100 yd", "0.0", "", "", ""],
+      ["300 yd", "", "", "", ""],
+      ["500 yd", "", "", "", ""],
+      ["600 yd", "", "", "", ""],
+      ["800 yd", "", "", "", ""],
+      ["1000 yd", "", "", "", ""],
+      ["1200 yd", "", "", "", ""],
+      ["Round Count", "Start:", "+ Fired:", "= Total:", "Cleaned [  ]"]
+    ],
+    "pinterest_hook": "FREE PRINTABLE: Long-Range Rifle DOPE & Ballistics Sheet PDF + MIL/MOA Calculator",
+    "pinterest_tags": "#longrangeshooting #precisionrifle #ballistics #DOPEcard #PRS"
   }
 ]
