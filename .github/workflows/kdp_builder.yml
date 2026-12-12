@@ -6,6 +6,7 @@ on:
     paths:
       - 'kdp_books.json'
       - 'build_kdp_tools.py'
+      - 'tools/covers/**'
   workflow_dispatch:
 
 concurrency: factory_queue
@@ -25,8 +26,9 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: 🛠️ Build KDP Tools & Sitemap
+      - name: 🔍 Validate JSON & Build KDP Tools
         run: |
+          python -m json.tool kdp_books.json > /dev/null
           python build_kdp_tools.py
           python sitemap_builder.py
 
